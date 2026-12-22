@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b5c7a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kalovya SDA">
+<link id="pwa-manifest-link" rel="manifest" href="">
+<title id="page-title-tag">KALOVYA SDA CHURCH SYSTEM</title>
+<style>
+:root{--primary:#0b5c7a;--secondary:#154360;--dark:#1f2933;--danger:#c9184a;--warning:#d97706;--info:#0077b6;--success:#1b4332}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#eef3f6;margin:0;color:var(--dark)}
+#login-screen{min-height:100vh;display:flex;flex-direction:column}
+.login-topbar{background:linear-gradient(135deg,var(--secondary),var(--primary));color:#fff;padding:18px 24px;border-bottom:3px solid #083b4f}
+.login-topbar h1{margin:0;font-size:21px}
+.login-topbar p{margin:4px 0 0;font-size:13px;opacity:.92}
+.login-main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.login-panel{background:#fff;width:100%;max-width:450px;border:1px solid #cbd5e1;border-radius:6px;padding:22px}
+.login-brand{text-align:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #e2e8f0}
+.login-brand h2{margin:8px 0 4px;color:var(--primary);font-size:19px}
+.login-error{margin-top:10px;padding:9px;background:#ffe5ec;border-left:4px solid var(--danger);color:#9b111e;font-size:13px;display:none}
+.login-hint{margin-top:14px;padding:10px;background:#f8fafc;border-left:4px solid var(--primary);font-size:12px;color:#334155}
+#app-shell{display:none}
+header{background:linear-gradient(135deg,var(--secondary),var(--primary));color:#fff;padding:15px 20px;border-bottom:3px solid #083b4f}
+.header-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;max-width:1260px;margin:0 auto}
+.brand-box{display:flex;align-items:center;gap:12px}
+.custom-logo-img{width:54px;height:54px;object-fit:contain;border-radius:4px;background:#fff;padding:2px;border:1px solid #cbd5e1}
+.login-logo-img{width:70px;height:70px;object-fit:contain;border-radius:4px;background:#f8fafc;padding:3px;border:1px solid #cbd5e1}
+header h1{margin:0;font-size:20px}
+header p{margin:3px 0 0;font-size:12px;opacity:.92}
+.status-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.badge{padding:5px 10px;border-radius:4px;font-weight:bold;font-size:11px}
+.online-badge{background:#d8f3dc;color:#1b4332}
+.role-badge{background:#fff3cd;color:#7c4a03}
+.notif-banner{max-width:1260px;margin:10px auto 0;background:#fff8e7;border-left:4px solid var(--warning);padding:10px 14px;border-radius:4px;color:#1f2933}
+.notif-banner h4{margin:0 0 6px;color:#92400e;font-size:13px}
+.notif-item{font-size:12px;margin-bottom:5px;padding-bottom:5px;border-bottom:1px dashed #f3d59b;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.notif-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.nav-tabs{display:flex;background:#fff;border-bottom:2px solid #cbd5e1;overflow-x:auto;white-space:nowrap}
+.nav-tabs button{background:none;border:none;padding:13px 14px;font-size:13px;font-weight:bold;color:var(--dark);cursor:pointer;flex-shrink:0}
+.nav-tabs button:hover{background:#f1f5f9}
+.nav-tabs button.active{color:var(--primary);border-bottom:3px solid var(--primary);background:#eef6fa}
+.container{max-width:1260px;margin:16px auto 32px;background:#fff;padding:18px;border:1px solid #cbd5e1;border-radius:6px}
+.bank-dashboard-box{background:linear-gradient(135deg,#f0f9ff,#ecfdf5);border:1px solid #bae6fd;border-left:5px solid var(--primary);border-radius:6px;padding:14px 16px;margin-bottom:18px}
+.bank-dashboard-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.bank-dashboard-head h3{margin:0;color:var(--secondary);font-size:15px}
+.gateway-pill{background:#0b5c7a;color:#fff;font-size:11px;font-weight:bold;padding:4px 9px;border-radius:999px}
+.bank-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.bank-card{background:#fff;border:1px solid #cbd5e1;border-radius:5px;padding:12px;display:flex;flex-direction:column;gap:5px}
+.bank-card .bank-label{font-size:11px;font-weight:bold;color:#475569;text-transform:uppercase}
+.bank-card .bank-acc{font-size:16px;font-weight:bold;color:var(--primary);letter-spacing:.4px}
+.bank-card .bank-name{font-size:13px;font-weight:bold;color:var(--dark)}
+.bank-card .bank-note{font-size:11px;color:#64748b}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.card-box{background:#f8fafc;border:1px solid #cbd5e1;padding:14px;border-radius:5px;margin-bottom:15px}
+.card-box h3{margin-top:0;color:var(--primary);font-size:15px;border-bottom:1px solid #cbd5e1;padding-bottom:6px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.form-group{margin-bottom:12px}
+label{display:block;font-weight:bold;margin-bottom:4px;font-size:13px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #94a3b8;border-radius:4px;font-size:14px;font-family:inherit;background:#fff}
+.item-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:10px}
+.item-row label{flex:1;margin:0;font-weight:normal;font-size:13px}
+.item-row input[type="number"]{width:130px}
+.btn{background:var(--primary);color:#fff;border:none;padding:9px 15px;font-size:13px;border-radius:4px;cursor:pointer;font-weight:bold}
+.btn:hover{background:var(--secondary)}
+.btn-sm{padding:5px 9px;font-size:12px}
+.btn-danger{background:var(--danger)}
+.btn-warning{background:var(--warning)}
+.btn-info{background:var(--info)}
+.btn-success,.btn-pdf{background:var(--success)}
+.btn-whatsapp{background:#25D366;color:#fff;padding:5px 9px;font-size:12px;border-radius:4px;text-decoration:none;display:inline-block;font-weight:bold;border:none;cursor:pointer;margin-bottom:2px}
+.calc-preview{background:#e9f5db;padding:11px;border-radius:4px;margin-top:10px;font-size:13px;border-left:4px solid var(--primary)}
+.summary-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:15px}
+.sum-card{background:#f1f8f5;border-left:4px solid var(--secondary);padding:10px;border-radius:4px}
+.sum-card h4{margin:0 0 4px;font-size:11px;color:#475569}
+.sum-card p{margin:0;font-size:14px;font-weight:bold;color:var(--primary)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px;background:#fff}
+th,td{border:1px solid #cbd5e1;padding:7px;text-align:left;vertical-align:top}
+th{background:var(--primary);color:#fff}
+tr:nth-child(even){background:#f8fafc}
+.hidden{display:none!important}
+.status-tag{display:inline-block;padding:3px 7px;border-radius:4px;font-size:11px;font-weight:bold}
+.tag-pending{background:#fef3c7;color:#92400e}
+.tag-done{background:#d8f3dc;color:#1b4332}
+.tag-child{background:#e0f2fe;color:#0369a1}
+.tag-adult{background:#f1f5f9;color:#334155}
+.feedback-box{background:#ecfdf5;border-left:4px solid var(--success);padding:10px 12px;border-radius:4px;margin-top:10px;font-size:13px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
+.photo-card{background:#fff;border:1px solid #cbd5e1;border-radius:5px;padding:8px;display:flex;flex-direction:column;justify-content:space-between}
+.photo-card img{width:100%;height:145px;object-fit:cover;border-radius:4px;background:#f1f5f9}
+.photo-title{font-weight:bold;font-size:13px;margin:7px 0 3px;color:var(--dark)}
+.photo-meta{font-size:11px;color:#64748b;margin-bottom:8px}
+.progress-wrap{background:#e2e8f0;border-radius:999px;height:10px;overflow:hidden;min-width:90px;margin-top:4px}
+.progress-fill{background:var(--success);height:100%}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.65);display:flex;align-items:center;justify-content:center;z-index:1000;padding:15px}
+.modal-box{background:#fff;max-width:440px;width:100%;border-radius:6px;border:1px solid #cbd5e1;padding:18px}
+.img-modal-box{background:#fff;max-width:720px;width:100%;border-radius:6px;border:1px solid #cbd5e1;padding:16px}
+.img-modal-box img{width:100%;max-height:70vh;object-fit:contain;border-radius:4px;background:#0f172a}
+#pdf-report-view{display:none;background:#fff;color:#111827;padding:20px;max-width:1050px;margin:0 auto}
+.pdf-header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--primary);padding-bottom:12px;margin-bottom:16px;gap:15px}
+@media print{
+body *{visibility:hidden}
+#pdf-report-view,#pdf-report-view *{visibility:visible}
+#pdf-report-view{display:block!important;position:absolute;left:0;top:0;width:100%}
+.no-print{display:none!important}
+}
+@media(max-width:850px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="login-screen">
+  <div class="login-topbar">
+    <h1 class="system-name-heading">KALOVYA SDA CHURCH SYSTEM</h1>
+    <p class="system-subtitle-text">Mfumo wa kanisa mahalia kwa ajili ya kurahisisha utendaji kazi wa shughuli za kanisa</p>
+  </div>
+  <div class="login-main">
+    <div class="login-panel">
+      <div class="login-brand">
+        <img id="login-logo-img" class="login-logo-img hidden" alt="Logo">
+        <h2>INGIA KWENYE MFUMO</h2>
+        <p style="font-size:13px;color:#475569;margin:0;">Weka taarifa zako kuendelea</p>
+      </div>
+      <div class="form-group">
+        <label>Username au Namba ya Simu (kwa VIEW):</label>
+        <input type="text" id="login-username" placeholder="Mfano: admin" onkeydown="if(event.key==='Enter')fanyaLogin()">
+      </div>
+      <div class="form-group">
+        <label>Password (au namba yako ya simu kama VIEW):</label>
+        <input type="password" id="login-password" placeholder="Weka password" onkeydown="if(event.key==='Enter')fanyaLogin()">
+      </div>
+      <button type="button" class="btn" style="width:100%;padding:11px;" onclick="fanyaLogin()">INGIA SASA</button>
+      <button type="button" id="pwa-install-btn" class="btn btn-success hidden" style="width:100%;margin-top:8px;" onclick="sakinishaPWA()">Sakinisha kama App</button>
+      <div id="login-error-box" class="login-error"></div>
+      <div class="login-hint">
+        <b>ADMIN:</b> Ingia kwa username na password ya Admin uliyoweka.<br>
+        <b>SECRETARY / BOARD / MUHASIBU:</b> Ingia kwa username na password aliyokupa Admin.<br>
+        <b>VIEW (Mshiriki):</b> Weka namba ya simu iliyosajiliwa kwenye sehemu zote mbili.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="app-shell">
+  <header class="no-print">
+    <div class="header-top">
+      <div class="brand-box">
+        <img id="header-logo-img" class="custom-logo-img hidden" alt="Logo">
+        <div>
+          <h1 class="system-name-heading">KALOVYA SDA CHURCH SYSTEM</h1>
+          <p class="system-subtitle-text">Mfumo wa kanisa mahalia kwa ajili ya kurahisisha utendaji kazi wa shughuli za kanisa</p>
+        </div>
+      </div>
+      <div class="status-bar">
+        <span class="badge online-badge">ONLINE / APP</span>
+        <span id="current-user-badge" class="badge role-badge">USER: -</span>
+        <button type="button" class="btn btn-sm btn-danger" onclick="tokaKwenyeMfumo()">Toka</button>
+      </div>
+    </div>
+    <div id="matangazo-bar" class="notif-banner hidden">
+      <h4>MATANGAZO YA KANISA (KATIBU &amp; ADMIN)</h4>
+      <div id="orodha-matangazo"></div>
+    </div>
+  </header>
+
+  <div class="nav-tabs no-print" id="main-nav">
+    <button type="button" data-tab="ingiza-matoleo" onclick="openTab('ingiza-matoleo',this)">1. Ingiza Matoleo</button>
+    <button type="button" data-tab="matumizi-baraza" onclick="openTab('matumizi-baraza',this)">2. Matumizi &amp; Baraza</button>
+    <button type="button" data-tab="ripoti" onclick="openTab('ripoti',this)">3. Taarifa &amp; Chuja</button>
+    <button type="button" data-tab="washiriki" onclick="openTab('washiriki',this)">4. Washiriki</button>
+    <button type="button" data-tab="huduma-kanisa" onclick="openTab('huduma-kanisa',this)">5. Idara, Maombi, Ratiba &amp; Bajeti</button>
+    <button type="button" data-tab="katibu-panel" onclick="openTab('katibu-panel',this)">6. Katibu wa Kanisa</button>
+    <button type="button" data-tab="baraza-panel" onclick="openTab('baraza-panel',this)">7. Wajumbe wa Baraza</button>
+    <button type="button" data-tab="akaunti-mshiriki" onclick="openTab('akaunti-mshiriki',this)">8. Akaunti Yangu (VIEW)</button>
+    <button type="button" data-tab="admin-panel" class="admin-only hidden" onclick="openTab('admin-panel',this)">9. Admin &amp; Access</button>
+  </div>
+
+  <div class="container no-print">
+
+    <!-- DASHIBODI YA AKAUNTI & PAYMENT GATEWAY -->
+    <div class="bank-dashboard-box">
+      <div class="bank-dashboard-head">
+        <h3>AKAUNTI ZA KANISA &amp; PAYMENT GATEWAY (NMB BANK)</h3>
+        <span class="gateway-pill">NMB Gateway • Lipa Namba / Mobile Banking / USSD</span>
+      </div>
+      <div class="bank-cards">
+        <div class="bank-card">
+          <span class="bank-label">Akaunti ya Kanisa (NMB)</span>
+          <span class="bank-acc">62710006937</span>
+          <span class="bank-name">KALOVYA SDA CHURCH</span>
+          <span class="bank-note">Kwa matoleo ya kanisa, bajeti, na malipo ya ndani.</span>
+          <div><button type="button" class="btn btn-sm btn-info" onclick="nakiliAkaunti('62710006937','KALOVYA SDA CHURCH')">Nakili Namba</button></div>
+        </div>
+        <div class="bank-card">
+          <span class="bank-label">Akaunti ya Field (NMB)</span>
+          <span class="bank-acc">62110031072</span>
+          <span class="bank-name">LAKE TANGANYIKA FIELD</span>
+          <span class="bank-note">Kwa zaka na mgao wa Field (50%).</span>
+          <div><button type="button" class="btn btn-sm btn-info" onclick="nakiliAkaunti('62110031072','LAKE TANGANYIKA FIELD')">Nakili Namba</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1 -->
+    <div id="ingiza-matoleo" class="tab-content">
+      <h2>Sajili Matoleo ya Sabato</h2>
+      <div class="card-box">
+        <h3>Taarifa za Mtoaji</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="tarehe-toleo"></div>
+          <div class="form-group"><label>Jina Kamili:</label><input type="text" id="jina-mtoaji" list="orodha-majina" placeholder="Andika jina..." oninput="jazaNambaSimu()"><datalist id="orodha-majina"></datalist></div>
+          <div class="form-group">
+            <label>Aina ya Mtoaji:</label>
+            <select id="aina-mtoaji">
+              <option value="Mtu Mzima">Mtu Mzima</option>
+              <option value="Mtoto">Mtoto</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Namba ya Simu:</label><input type="tel" id="simu-mtoaji" placeholder="07XXXXXXXX"></div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>A. Zaka na Sadaka</h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Aina ya Toleo:</label>
+            <select id="aina-zaka-sadaka" onchange="kokotoaMgawanyo()">
+              <option value="none">-- Hakuna --</option>
+              <option value="zaka_na_sadaka">1. Zaka na Sadaka (50% Zaka | 50% Sadaka -> 50% Field, 50% Kanisa)</option>
+              <option value="zaka_tu">2. Zaka Tu (100% Zaka)</option>
+              <option value="sadaka_tu">3. Sadaka Tu (50% Field | 50% Kanisa)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Kiasi (TZS):</label><input type="number" id="kiasi-zaka-sadaka" placeholder="0" oninput="kokotoaMgawanyo()"></div>
+        </div>
+        <div id="matokeo-mgawanyo" class="calc-preview" style="display:none;"></div>
+      </div>
+
+      <div class="card-box">
+        <h3>B. Matoleo Mengine</h3>
+        <div class="grid-2">
+          <div>
+            <div class="item-row"><label>1. Bajeti ya Kanisa</label><input type="number" class="matoleo-mengine" data-jina="Bajeti ya Kanisa" placeholder="0"></div>
+            <div class="item-row"><label>2. Shukurani</label><input type="number" class="matoleo-mengine" data-jina="Shukurani" placeholder="0"></div>
+            <div class="item-row"><label>3. Vijana</label><input type="number" class="matoleo-mengine" data-jina="Vijana" placeholder="0"></div>
+            <div class="item-row"><label>4. Wanawake</label><input type="number" class="matoleo-mengine" data-jina="Wanawake" placeholder="0"></div>
+            <div class="item-row"><label>5. AMO</label><input type="number" class="matoleo-mengine" data-jina="AMO" placeholder="0"></div>
+          </div>
+          <div>
+            <div class="item-row"><label>6. Doricasi</label><input type="number" class="matoleo-mengine" data-jina="Doricasi" placeholder="0"></div>
+            <div class="item-row"><label>7. Huduma</label><input type="number" class="matoleo-mengine" data-jina="Huduma" placeholder="0"></div>
+            <div class="item-row"><label>8. Watoto</label><input type="number" class="matoleo-mengine" data-jina="Watoto" placeholder="0"></div>
+            <div class="item-row"><label>9. Kwaya</label><input type="number" class="matoleo-mengine" data-jina="Kwaya" placeholder="0"></div>
+            <div class="item-row"><input type="text" id="other-matoleo-jina" placeholder="10. Other..." style="flex:1;"><input type="number" id="other-matoleo-kiasi" placeholder="0" style="width:130px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>C. Shule ya Sabato</h3>
+        <div class="grid-2">
+          <div>
+            <div class="item-row"><label>1. Bobea</label><input type="number" class="shule-sabato" data-jina="SS - Bobea" placeholder="0"></div>
+            <div class="item-row"><label>2. Wakongwe</label><input type="number" class="shule-sabato" data-jina="SS - Wakongwe" placeholder="0"></div>
+            <div class="item-row"><label>3. Awali</label><input type="number" class="shule-sabato" data-jina="SS - Awali" placeholder="0"></div>
+          </div>
+          <div>
+            <div class="item-row"><label>4. Msingi</label><input type="number" class="shule-sabato" data-jina="SS - Msingi" placeholder="0"></div>
+            <div class="item-row"><label>5. Imani Hai</label><input type="number" class="shule-sabato" data-jina="SS - Imani Hai" placeholder="0"></div>
+            <div class="item-row"><input type="text" id="other-ss-jina" placeholder="6. Other SS..." style="flex:1;"><input type="number" id="other-ss-kiasi" placeholder="0" style="width:130px;"></div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn" onclick="hifadhiToleo()">HIFADHI MATOLEO</button>
+    </div>
+
+    <!-- TAB 2 -->
+    <div id="matumizi-baraza" class="tab-content">
+      <h2>Matumizi, Maombi ya Pesa &amp; Baraza</h2>
+      <div class="grid-2">
+        <div class="card-box">
+          <h3>1. Omba Pesa</h3>
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="tarehe-ombi"></div>
+          <div class="form-group"><label>Mwombaji / Idara / Role:</label><input type="text" id="mwombaji-jina" placeholder="Mfano: Vijana / Muhasibu"></div>
+          <div class="form-group"><label>Kiasi (TZS):</label><input type="number" id="kiasi-ombi" placeholder="0"></div>
+          <div class="form-group"><label>Sababu:</label><input type="text" id="sababu-ombi" placeholder="Maelezo ya ombi"></div>
+          <button type="button" class="btn btn-info" onclick="tumaOmbiPesa()">WASILISHA OMBI</button>
+        </div>
+
+        <div class="card-box">
+          <h3>2. Rekodi Matumizi</h3>
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="tarehe-matumizi"></div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Chanzo / Idara:</label>
+              <select id="chanzo-matumizi">
+                <option value="Sadaka Kanisani (50%)">Sadaka Kanisani (50%)</option>
+                <option value="Bajeti ya Kanisa">Bajeti ya Kanisa</option>
+                <option value="Vijana">Vijana</option>
+                <option value="Wanawake">Wanawake</option>
+                <option value="AMO">AMO</option>
+                <option value="Doricasi">Doricasi</option>
+                <option value="Huduma">Huduma</option>
+                <option value="Kwaya">Kwaya</option>
+                <option value="Shule ya Sabato">Shule ya Sabato</option>
+                <option value="Mengineyo">Mengineyo</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Kiasi (TZS):</label><input type="number" id="kiasi-matumizi" placeholder="0"></div>
+          </div>
+          <div class="form-group"><label>Maelezo:</label><input type="text" id="maelezo-matumizi" placeholder="Maelezo ya matumizi"></div>
+          <button type="button" class="btn" onclick="hifadhiMatumizi()">HIFADHI MATUMIZI</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>Maombi ya Pesa</h3>
+        <div style="overflow-x:auto;"><table id="jedwali-maombi"><thead><tr><th>Tarehe</th><th>Mwombaji</th><th>Sababu</th><th>Kiasi</th><th>Hali &amp; Malipo</th><th>Hatua</th><th class="admin-only hidden">Futa</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>Matumizi Yaliyorekodiwa</h3>
+        <div style="overflow-x:auto;"><table id="jedwali-matumizi"><thead><tr><th>Tarehe</th><th>Chanzo</th><th>Maelezo</th><th>Kiasi</th><th>Taarifu Baraza</th><th class="admin-only hidden">Futa</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>3. Sajili Wajumbe wa Baraza &amp; PIN</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Jina:</label><input type="text" id="mjumbe-jina"></div>
+          <div class="form-group"><label>Nafasi:</label><input type="text" id="mjumbe-nafasi"></div>
+          <div class="form-group"><label>Simu:</label><input type="tel" id="mjumbe-simu"></div>
+          <div class="form-group"><label>PIN (Siri):</label><input type="password" id="mjumbe-pin"></div>
+        </div>
+        <button type="button" class="btn" onclick="sajiliMjumbeBaraza()">SAJILI MJUMBE</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-baraza"><thead><tr><th>Jina</th><th>Nafasi</th><th>Simu</th><th>PIN</th><th>Michango</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- TAB 3 -->
+    <div id="ripoti" class="tab-content">
+      <h2>Taarifa za Fedha &amp; Kushare Orodha</h2>
+      <div class="card-box">
+        <div class="grid-3">
+          <div class="form-group"><label>Kuanzia Tarehe:</label><input type="date" id="filter-kuanzia" onchange="onyeshaRipoti()"></div>
+          <div class="form-group"><label>Mpaka Tarehe:</label><input type="date" id="filter-mpaka" onchange="onyeshaRipoti()"></div>
+          <div class="form-group"><label>Aina ya Mtoaji:</label>
+            <select id="filter-aina-mtoaji" onchange="onyeshaRipoti()">
+              <option value="all">Wote (Watu Wazima &amp; Watoto)</option>
+              <option value="Mtu Mzima">Mtu Mzima</option>
+              <option value="Mtoto">Mtoto</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" style="background:#475569;" onclick="futaFilter()">Onyesha Zote</button>
+          <button type="button" class="btn btn-pdf" onclick="funguaPDFReport()">Print / Pakua PDF</button>
+          <button type="button" class="btn btn-info" onclick="pakuaCSV()">Pakua CSV</button>
+          <button type="button" class="btn-whatsapp" onclick="shareRipotiWhatsApp()">Share Orodha (WhatsApp)</button>
+        </div>
+      </div>
+
+      <div class="summary-cards">
+        <div class="sum-card"><h4>Jumla ya Zaka</h4><p id="sum-zaka">0 TZS</p></div>
+        <div class="sum-card"><h4>Sadaka Field (50%)</h4><p id="sum-field">0 TZS</p></div>
+        <div class="sum-card"><h4>Sadaka Kanisani (50%)</h4><p id="sum-kanisa">0 TZS</p></div>
+        <div class="sum-card"><h4>Mengine &amp; SS</h4><p id="sum-mengine">0 TZS</p></div>
+        <div class="sum-card" style="border-left-color:var(--danger);"><h4>Jumla ya Matumizi</h4><p id="sum-matumizi" style="color:var(--danger);">0 TZS</p></div>
+        <div class="sum-card" style="background:#d8f3dc;"><h4>Salio Halisi</h4><p id="sum-salio">0 TZS</p></div>
+      </div>
+
+      <div style="overflow-x:auto;"><table id="jedwali-ripoti"><thead><tr><th>Tarehe</th><th>Mtoaji</th><th>Aina</th><th>Zaka</th><th>Field</th><th>Kanisa</th><th>Mengine</th><th>Jumla</th><th>Feedback</th><th class="admin-only hidden">Futa</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <!-- TAB 4 -->
+    <div id="washiriki" class="tab-content">
+      <h2>Washiriki Waliosajiliwa</h2>
+      <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-whatsapp" onclick="shareWashirikiWhatsApp()">Share Orodha (WhatsApp)</button>
+        <button type="button" class="btn btn-pdf btn-sm" onclick="window.print()">Print Orodha</button>
+      </div>
+      <div style="overflow-x:auto;"><table id="jedwali-washiriki"><thead><tr><th>Jina</th><th>Aina</th><th>Simu</th><th>Jumla Michango</th><th class="admin-only hidden">Futa</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <!-- TAB 5 -->
+    <div id="huduma-kanisa" class="tab-content">
+      <h2>Wakuu wa Idara, Maombi, Ratiba, Bajeti, Masomo/PPT, Picha &amp; Vipaumbele</h2>
+
+      <div class="card-box">
+        <h3>1. Wakuu wa Idara — Majukumu &amp; Kuwasilisha Tangazo kwa Katibu</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Idara:</label><input type="text" id="idara-jina" placeholder="Mfano: Vijana"></div>
+          <div class="form-group"><label>Mkuu wa Idara:</label><input type="text" id="mkuu-idara-jina" placeholder="Jina kamili"></div>
+          <div class="form-group"><label>Simu (WhatsApp):</label><input type="tel" id="mkuu-idara-simu" placeholder="07XXXXXXXX"></div>
+          <div class="form-group"><label>Tarehe ya Mwisho:</label><input type="date" id="jukuu-tarehe"></div>
+        </div>
+        <div class="form-group"><label>Jukumu / Taarifa za Kuingiza:</label><input type="text" id="jukuu-maelezo" placeholder="Andika jukumu au taarifa anayotakiwa kuingiza"></div>
+        <button type="button" class="btn" onclick="hifadhiMkuuNaJukumu()">HIFADHI MKUU WA IDARA</button>
+
+        <hr style="margin:14px 0;border:none;border-top:1px solid #cbd5e1;">
+        <h4 style="margin:0 0 8px;color:var(--secondary);">Wasilisha Rasimu ya Tangazo kwa Katibu wa Kanisa</h4>
+        <div class="grid-3">
+          <div class="form-group"><label>Idara / Mwasilishaji:</label><input type="text" id="rasimu-tangazo-idara" placeholder="Mfano: Idara ya Vijana"></div>
+          <div class="form-group"><label>Kichwa cha Tangazo:</label><input type="text" id="rasimu-tangazo-kichwa" placeholder="Kichwa cha tangazo"></div>
+          <div class="form-group"><label>Ujumbe wa Tangazo:</label><input type="text" id="rasimu-tangazo-ujumbe" placeholder="Andika ujumbe wa tangazo"></div>
+        </div>
+        <button type="button" class="btn btn-info" onclick="wasilishaTangazoKwaKatibu()">WASILISHA TANGAZO KWA KATIBU</button>
+
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-idara-majukumu"><thead><tr><th>Idara</th><th>Mkuu</th><th>Jukumu / Taarifa</th><th>Mwisho</th><th>Hali</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>2. Huduma ya Maombi</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="maombi-tarehe"></div>
+          <div class="form-group"><label>Mwombaji:</label><input type="text" id="maombi-mwombaji" placeholder="Jina au Idara"></div>
+          <div class="form-group"><label>Aina:</label>
+            <select id="maombi-aina">
+              <option value="Ombi la Maombi">Ombi la Maombi</option>
+              <option value="Shukrani">Shukrani</option>
+              <option value="Ugonjwa / Uponyaji">Ugonjwa / Uponyaji</option>
+              <option value="Familia / Masomo">Familia / Masomo</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Maelezo ya Ombi:</label><textarea id="maombi-maelezo" rows="2"></textarea></div>
+        <button type="button" class="btn btn-info" onclick="hifadhiOmbiLaMaombi()">WASILISHA OMBI</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-huduma-maombi"><thead><tr><th>Tarehe</th><th>Mwombaji</th><th>Aina</th><th>Maelezo</th><th>Hali</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>3. Ratiba na Matukio ya Kanisa</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="ratiba-tarehe"></div>
+          <div class="form-group"><label>Muda:</label><input type="time" id="ratiba-muda"></div>
+          <div class="form-group"><label>Ratiba / Tukio:</label><input type="text" id="ratiba-kichwa" placeholder="Mfano: Kesha / Semina"></div>
+          <div class="form-group"><label>Mahali:</label><input type="text" id="ratiba-mahali" placeholder="Kanisani"></div>
+        </div>
+        <div class="form-group"><label>Maelezo:</label><input type="text" id="ratiba-maelezo"></div>
+        <button type="button" class="btn" onclick="hifadhiRatibaTukio()">HIFADHI RATIBA / TUKIO</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-ratiba"><thead><tr><th>Tarehe &amp; Muda</th><th>Tukio</th><th>Mahali</th><th>Maelezo</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>4. Bajeti ya Kanisa</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>Kipindi / Mwaka:</label><input type="text" id="bajeti-kipindi" placeholder="2026"></div>
+          <div class="form-group"><label>Fungu / Idara:</label><input type="text" id="bajeti-fungu" placeholder="Mfano: Bajeti ya Kanisa / Vijana"></div>
+          <div class="form-group"><label>Kiasi cha Bajeti (TZS):</label><input type="number" id="bajeti-kiasi" placeholder="0"></div>
+        </div>
+        <button type="button" class="btn btn-success" onclick="hifadhiBajetiKanisa()">HIFADHI BAJETI</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-bajeti"><thead><tr><th>Kipindi</th><th>Fungu</th><th>Bajeti</th><th>Matumizi</th><th>Salio</th><th>Utekelezaji (%)</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>5. Masomo na Mahubiri (Maandishi)</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="somo-tarehe"></div>
+          <div class="form-group"><label>Aina:</label><select id="somo-aina"><option value="Somo la Shule ya Sabato">Somo la Shule ya Sabato</option><option value="Mahubiri">Mahubiri</option><option value="Somo la Jioni">Somo la Jioni</option></select></div>
+          <div class="form-group"><label>Mhubiri / Mwalimu:</label><input type="text" id="somo-mhubiri" placeholder="Jina"></div>
+        </div>
+        <div class="form-group"><label>Kichwa cha Somo / Mahubiri:</label><input type="text" id="somo-kichwa" placeholder="Kichwa cha somo"></div>
+        <div class="form-group"><label>Muhtasari / Fungu la Biblia / Ujumbe:</label><textarea id="somo-muhtasari" rows="2" placeholder="Andika muhtasari au vifungu vya kusoma..."></textarea></div>
+        <button type="button" class="btn" onclick="hifadhiSomoMahubiri()">HIFADHI SOMO / MAHUBIRI</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-masomo-admin"><thead><tr><th>Tarehe</th><th>Aina</th><th>Kichwa</th><th>Mhubiri</th><th>Muhtasari</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>6. Pakia PPT / Faili la Masomo (Kwa VIEW Kudownload)</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="ppt-tarehe"></div>
+          <div class="form-group"><label>Kichwa cha PPT / Somo:</label><input type="text" id="ppt-kichwa" placeholder="Mfano: Somo la 12 - Ukombozi"></div>
+          <div class="form-group"><label>Mwalimu / Mhubiri:</label><input type="text" id="ppt-mwalimu" placeholder="Jina"></div>
+        </div>
+        <div class="form-group"><label>Chagua Faili (.ppt, .pptx, .pdf, .doc, .docx):</label><input type="file" id="ppt-file" accept=".ppt,.pptx,.pdf,.doc,.docx"></div>
+        <button type="button" class="btn btn-info" onclick="pakiaFailiPPT()">PAKIA PPT / FAILI</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-ppt-admin"><thead><tr><th>Tarehe</th><th>Kichwa</th><th>Mwalimu</th><th>Faili</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>7. Pakia Picha za Matukio (Kwa VIEW Kuona &amp; Kudownload)</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>Tarehe ya Tukio:</label><input type="date" id="picha-tarehe"></div>
+          <div class="form-group"><label>Kichwa cha Tukio:</label><input type="text" id="picha-kichwa" placeholder="Mfano: Batizo / Semina ya Vijana"></div>
+          <div class="form-group"><label>Chagua Picha:</label><input type="file" id="picha-file" accept="image/*"></div>
+        </div>
+        <div class="form-group"><label>Maelezo Mafupi ya Picha:</label><input type="text" id="picha-maelezo" placeholder="Maelezo ya tukio"></div>
+        <button type="button" class="btn btn-success" onclick="pakiaPichaTukio()">PAKIA PICHA YA TUKIO</button>
+        <div id="admin-picha-gallery" class="gallery-grid"></div>
+      </div>
+
+      <div class="card-box">
+        <h3>8. Vipaumbele vya Kanisa Mwaka Husika</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>Mwaka Husika:</label><input type="text" id="kipaumbele-mwaka" placeholder="2026"></div>
+          <div class="form-group"><label>Eneo / Idara:</label><input type="text" id="kipaumbele-eneo" placeholder="Mfano: Uinjilisti / Ujenzi"></div>
+          <div class="form-group"><label>Hali:</label><select id="kipaumbele-hali"><option value="Inaendelea">Inaendelea</option><option value="Imekamilika">Imekamilika</option></select></div>
+        </div>
+        <div class="form-group"><label>Kipaumbele / Lengo:</label><input type="text" id="kipaumbele-lengo" placeholder="Andika kipaumbele cha mwaka husika"></div>
+        <button type="button" class="btn btn-success" onclick="hifadhiKipaumbele()">HIFADHI KIPAUMBELE</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-vipaumbele-admin"><thead><tr><th>Mwaka</th><th>Eneo</th><th>Kipaumbele</th><th>Hali</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- TAB 6: KATIBU WA KANISA (SECRETARY) -->
+    <div id="katibu-panel" class="tab-content">
+      <h2>Eneo la Katibu wa Kanisa</h2>
+      <div class="summary-cards" id="katibu-summary-cards"></div>
+
+      <div class="card-box">
+        <h3>0. Chapisha Tangazo la Kanisa &amp; Kagua Matangazo Yaliyowasilishwa na Wakuu wa Idara</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>Kichwa cha Tangazo:</label><input type="text" id="kat-tangazo-kichwa" placeholder="Kichwa cha tangazo"></div>
+          <div class="form-group"><label>Ujumbe wa Tangazo:</label><input type="text" id="kat-tangazo-ujumbe" placeholder="Andika ujumbe wa tangazo"></div>
+        </div>
+        <button type="button" class="btn btn-success" onclick="chapishaTangazoKatibu()">CHAPISHA TANGAZO</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-rasimu-matangazo"><thead><tr><th>Tarehe</th><th>Idara / Mwasilishaji</th><th>Kichwa</th><th>Ujumbe</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>1. Sajili Mshiriki &amp; Tuma / Rekodi Ombi la Uhamisho</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Jina Kamili:</label><input type="text" id="kat-ms-jina" placeholder="Jina la mshiriki"></div>
+          <div class="form-group"><label>Namba ya Simu:</label><input type="tel" id="kat-ms-simu" placeholder="07XXXXXXXX"></div>
+          <div class="form-group"><label>Aina ya Usajili / Uhamisho:</label>
+            <select id="kat-ms-aina">
+              <option value="Usajili Mpya">Usajili Mpya</option>
+              <option value="Ombi la Uhamisho (Anaingia)">Ombi la Uhamisho (Anaingia)</option>
+              <option value="Ombi la Uhamisho (Anatoka)">Ombi la Uhamisho (Anatoka)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Kanisa / Mahali:</label><input type="text" id="kat-ms-kanisa" placeholder="Mfano: Kanisa la Mlele"></div>
+        </div>
+        <button type="button" class="btn" onclick="hifadhiMshirikiAuUhamisho()">HIFADHI / TUMA OMBI</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-uhamisho-katibu"><thead><tr><th>Tarehe</th><th>Jina</th><th>Simu</th><th>Aina</th><th>Kanisa</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>2. Rekodi Hali ya Ushirika</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="kat-hali-tarehe"></div>
+          <div class="form-group"><label>Jina la Mshiriki / Mhusika:</label><input type="text" id="kat-hali-jina" placeholder="Jina kamili"></div>
+          <div class="form-group"><label>Kundi / Hali ya Ushirika:</label>
+            <select id="kat-hali-kundi">
+              <option value="Anaohitaji Ubatizo">Anaohitaji Ubatizo</option>
+              <option value="Aliyebatizwa">Aliyebatizwa</option>
+              <option value="Ana Ushirika Ndani ya Kanisa">Ana Ushirika Ndani ya Kanisa</option>
+              <option value="Ana Ushirika Nje ya Kanisa">Ana Ushirika Nje ya Kanisa</option>
+              <option value="Aliyehama">Aliyehama</option>
+              <option value="Aliyekufa">Aliyekufa</option>
+              <option value="Amerudi Nyuma">Amerudi Nyuma</option>
+              <option value="Anahitaji Kufutwa Ushirika">Anahitaji Kufutwa Ushirika</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Sababu / Maelezo:</label><textarea id="kat-hali-sababu" rows="2"></textarea></div>
+        <button type="button" class="btn btn-success" onclick="hifadhiHaliUshirika()">HIFADHI REKODI YA USHIRIKA</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-hali-ushirika"><thead><tr><th>Tarehe</th><th>Jina</th><th>Kundi / Hali</th><th>Sababu / Maelezo</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>3. Ratiba ya Vikao, Muhtasari (Upload) &amp; Kushare kwa Baraza</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Tarehe ya Kikao:</label><input type="date" id="kat-kikao-tarehe"></div>
+          <div class="form-group"><label>Aina ya Kikao:</label>
+            <select id="kat-kikao-aina">
+              <option value="Kikao cha Baraza">Kikao cha Baraza</option>
+              <option value="Kikao cha Kamati">Kikao cha Kamati</option>
+              <option value="Mkutano Mkuu wa Kanisa">Mkutano Mkuu wa Kanisa</option>
+              <option value="Kikao cha Dharura">Kikao cha Dharura</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Kichwa / Agenda:</label><input type="text" id="kat-kikao-kichwa" placeholder="Mfano: Kikao cha Robo Mwaka"></div>
+          <div class="form-group"><label>Pakia Muhtasari (Hiari):</label><input type="file" id="kat-kikao-file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt"></div>
+        </div>
+        <div class="form-group"><label>Muhtasari / Maazimio ya Kikao:</label><textarea id="kat-kikao-muhtasari" rows="2"></textarea></div>
+        <button type="button" class="btn btn-info" onclick="hifadhiKikaoNaMuhtasari()">HIFADHI KIKAO / MUHTASARI</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-vikao-katibu"><thead><tr><th>Tarehe</th><th>Aina ya Kikao</th><th>Agenda &amp; Muhtasari</th><th>Faili</th><th>Share kwa Baraza</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- TAB 7: WAJUMBE WA BARAZA (BOARD) -->
+    <div id="baraza-panel" class="tab-content">
+      <h2>Eneo la Wajumbe wa Baraza (BOARD)</h2>
+      <div class="card-box">
+        <h3>1. Taarifa Zilizoshare-iwa na Katibu wa Kanisa</h3>
+        <div style="overflow-x:auto;"><table id="jedwali-shared-kwa-baraza"><thead><tr><th>Tarehe</th><th>Aina</th><th>Kichwa</th><th>Maelezo / Muhtasari</th><th>Faili</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card-box">
+        <h3>2. Omba Fedha</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="baraza-ombi-tarehe"></div>
+          <div class="form-group"><label>Mwombaji / Idara:</label><input type="text" id="baraza-ombi-mwombaji" placeholder="Jina au Idara"></div>
+          <div class="form-group"><label>Kiasi (TZS):</label><input type="number" id="baraza-ombi-kiasi" placeholder="0"></div>
+          <div class="form-group"><label>Sababu:</label><input type="text" id="baraza-ombi-sababu" placeholder="Sababu ya ombi"></div>
+        </div>
+        <button type="button" class="btn btn-info" onclick="tumaOmbiKwaBaraza()">TUMA OMBI KWA WANABARAZA WOTE</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-maombi-baraza"><thead><tr><th>Tarehe</th><th>Mwombaji</th><th>Sababu</th><th>Kiasi</th><th>Hali &amp; Malipo</th><th>Approve &amp; Malipo (Muhasibu)</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card-box">
+        <h3>3. Mpango Kazi wa Baraza</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Lengo / Mpango Kazi:</label><input type="text" id="mpango-kichwa" placeholder="Mfano: Kutembelea Kaya"></div>
+          <div class="form-group"><label>Kipimo (Namba Lengwa):</label><input type="number" id="mpango-lengo" placeholder="50"></div>
+          <div class="form-group"><label>Utekelezaji (Namba Halisi):</label><input type="number" id="mpango-tekelezwa" placeholder="0"></div>
+          <div class="form-group"><label>Mhusika / Mjumbe:</label><input type="text" id="mpango-mhusika" placeholder="Jina la mjumbe"></div>
+        </div>
+        <button type="button" class="btn btn-success" onclick="hifadhiMpangoKazi()">HIFADHI MPANGO KAZI</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-mpango-kazi"><thead><tr><th>Mpango Kazi</th><th>Mhusika</th><th>Lengo</th><th>Utekelezaji</th><th>Asilimia (%)</th><th>Sasisha Namba</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card-box">
+        <h3>4. Muhtasari wa Taarifa za Kanisa</h3>
+        <div id="baraza-view-matangazo"></div>
+        <div style="overflow-x:auto;margin-top:10px;"><table id="baraza-view-vipaumbele"><thead><tr><th>Mwaka</th><th>Eneo</th><th>Kipaumbele</th><th>Hali</th></tr></thead><tbody></tbody></table></div>
+        <div style="overflow-x:auto;margin-top:10px;"><table id="baraza-view-bajeti"><thead><tr><th>Kipindi</th><th>Fungu</th><th>Bajeti</th><th>Matumizi</th><th>Salio</th><th>Utekelezaji (%)</th></tr></thead><tbody></tbody></table></div>
+        <div style="overflow-x:auto;margin-top:10px;"><table id="baraza-view-masomo"><thead><tr><th>Tarehe</th><th>Aina</th><th>Kichwa</th><th>Mhubiri</th><th>Muhtasari</th></tr></thead><tbody></tbody></table></div>
+        <div style="overflow-x:auto;margin-top:10px;"><table id="baraza-view-ppt"><thead><tr><th>Tarehe</th><th>Kichwa</th><th>Faili</th><th>Pakua</th></tr></thead><tbody></tbody></table></div>
+        <div id="baraza-view-picha" class="gallery-grid"></div>
+      </div>
+    </div>
+
+    <!-- TAB 8: AKAUNTI YA MSHIRIKI (VIEW) -->
+    <div id="akaunti-mshiriki" class="tab-content">
+      <h2>Akaunti Yangu ya Mshiriki (VIEW)</h2>
+      <div class="card-box">
+        <h3>1. Taarifa Zangu za Matoleo &amp; Feedback</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>Namba Yako ya Simu Iliyosajiliwa:</label><input type="tel" id="view-simu-input" placeholder="07XXXXXXXX"></div>
+          <div class="form-group" style="display:flex;align-items:flex-end;"><button type="button" class="btn" onclick="funguaAkauntiMshiriki()">ANGALIA TAARIFA ZANGU</button></div>
+        </div>
+        <div id="matokeo-akaunti-mshiriki" class="hidden">
+          <h3 id="mshiriki-header"></h3>
+          <p id="mshiriki-jumla-kuu" style="font-weight:bold;color:var(--primary);"></p>
+          <div id="mshiriki-feedback-box" class="feedback-box"></div>
+          <div style="margin:10px 0;"><button type="button" class="btn-whatsapp" onclick="shareTaarifaZanguWA()">Share Taarifa Zangu (WhatsApp)</button></div>
+          <div style="overflow-x:auto;"><table id="jedwali-mshiriki-binafsi"><thead><tr><th>Tarehe</th><th>Zaka</th><th>Sadaka</th><th>Mengine</th><th>Jumla</th><th>Feedback</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+      <div class="card-box"><h3>2. Matangazo ya Kanisa</h3><div id="view-matangazo-list"></div></div>
+      <div class="card-box"><h3>3. Masomo na Mahubiri</h3><div style="overflow-x:auto;"><table id="view-jedwali-masomo"><thead><tr><th>Tarehe</th><th>Aina</th><th>Kichwa</th><th>Mhubiri</th><th>Muhtasari</th></tr></thead><tbody></tbody></table></div></div>
+      <div class="card-box"><h3>4. PPT na Mafaili ya Masomo</h3><div style="overflow-x:auto;"><table id="view-jedwali-ppt"><thead><tr><th>Tarehe</th><th>Kichwa</th><th>Mwalimu</th><th>Faili</th><th>Pakua</th></tr></thead><tbody></tbody></table></div></div>
+      <div class="card-box"><h3>5. Picha za Matukio</h3><div id="view-picha-gallery" class="gallery-grid"></div></div>
+      <div class="card-box"><h3>6. Utekelezaji wa Bajeti</h3><div style="overflow-x:auto;"><table id="view-jedwali-bajeti"><thead><tr><th>Kipindi</th><th>Fungu</th><th>Bajeti</th><th>Matumizi</th><th>Salio</th><th>Utekelezaji (%)</th></tr></thead><tbody></tbody></table></div></div>
+      <div class="card-box"><h3>7. Vipaumbele vya Kanisa</h3><div style="overflow-x:auto;"><table id="view-jedwali-vipaumbele"><thead><tr><th>Mwaka</th><th>Eneo</th><th>Kipaumbele</th><th>Hali</th></tr></thead><tbody></tbody></table></div></div>
+    </div>
+
+    <!-- TAB 9: ADMIN & ACCESS -->
+    <div id="admin-panel" class="tab-content admin-only hidden">
+      <h2>Eneo la ADMIN</h2>
+      <div class="card-box">
+        <h3>0. Badili Jina la Mfumo &amp; Logo</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>Jina la Mfumo:</label><input type="text" id="admin-system-name"></div>
+          <div class="form-group"><label>Kaulimbiu:</label><input type="text" id="admin-system-subtitle"></div>
+        </div>
+        <button type="button" class="btn" onclick="hifadhiJinaLaMfumo()">HIFADHI JINA</button>
+        <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="rudishaJinaChaguoMsingi()">Rudisha la Mwanzo</button>
+        <div style="margin-top:12px;">
+          <label>Pakia Logo:</label>
+          <input type="file" id="admin-logo-file" accept="image/*" onchange="pakiaLogoPicha(event)" style="width:auto;">
+          <button type="button" class="btn btn-sm btn-danger" onclick="futaLogoPicha()">Ondoa Logo</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>1. Wape Watu Access (SECRETARY, BOARD, MUHASIBU, VIEW)</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Jina:</label><input type="text" id="acc-jina" placeholder="Mfano: Katibu / Muhasibu"></div>
+          <div class="form-group"><label>Username:</label><input type="text" id="acc-username" placeholder="Username"></div>
+          <div class="form-group"><label>Password:</label><input type="text" id="acc-password" placeholder="Password"></div>
+          <div class="form-group"><label>Role:</label>
+            <select id="acc-role">
+              <option value="SECRETARY">SECRETARY (Katibu wa Kanisa)</option>
+              <option value="BOARD">BOARD (Mjumbe wa Baraza)</option>
+              <option value="MUHASIBU">MUHASIBU (Mambo ya Fedha Tu)</option>
+              <option value="VIEW">VIEW</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn" onclick="undaAkauntiMtumiaji()">TOA ACCESS</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-akaunti"><thead><tr><th>Jina</th><th>Username</th><th>Password</th><th>Role</th><th>Futa</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>2. Badili Password ya ADMIN</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>Username Mpya:</label><input type="text" id="admin-new-user"></div>
+          <div class="form-group"><label>Password Mpya:</label><input type="password" id="admin-new-pass"></div>
+        </div>
+        <button type="button" class="btn btn-warning" onclick="badiliKredenshaliAdmin()">SASISHA ADMIN</button>
+      </div>
+
+      <div class="card-box">
+        <h3>3. Matangazo ya Kanisa (Admin &amp; Katibu Tu)</h3>
+        <div class="form-group"><label>Kichwa:</label><input type="text" id="tangazo-kichwa"></div>
+        <div class="form-group"><label>Ujumbe:</label><textarea id="tangazo-ujumbe" rows="2"></textarea></div>
+        <button type="button" class="btn" onclick="chapishaTangazo()">CHAPISHA TANGAZO</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-matangazo-admin"><thead><tr><th>Tarehe</th><th>Kichwa</th><th>Ujumbe</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>4. Backup &amp; Restore</h3>
+        <button type="button" class="btn btn-info" onclick="pakuaBackupJSON()">Pakua Backup (.JSON)</button>
+        <input type="file" id="restore-file" accept=".json" onchange="pakiaBackupJSON(event)" style="width:auto;">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PDF VIEW -->
+<div id="pdf-report-view">
+  <div class="no-print" style="margin-bottom:14px;">
+    <button type="button" class="btn btn-pdf" onclick="window.print()">Print / Hifadhi PDF</button>
+    <button type="button" class="btn" style="background:#475569;" onclick="fungaPDFReport()">Rudi</button>
+  </div>
+  <div class="pdf-header">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img id="pdf-logo-img" class="custom-logo-img hidden" alt="Logo">
+      <div>
+        <h2 id="pdf-system-name" style="margin:0;color:var(--primary);">KALOVYA SDA CHURCH SYSTEM</h2>
+        <p class="system-subtitle-text" style="margin:3px 0;font-size:12px;"></p>
+        <p id="pdf-kipindi" style="margin:0;font-weight:bold;font-size:12px;"></p>
+      </div>
+    </div>
+    <div style="font-size:12px;">Tarehe: <b id="pdf-tarehe-ripoti"></b></div>
+  </div>
+  <div class="summary-cards" id="pdf-summary-grid"></div>
+  <h3>Matoleo</h3>
+  <table id="pdf-jedwali-matoleo"><thead><tr><th>Tarehe</th><th>Mtoaji</th><th>Aina</th><th>Zaka</th><th>Field</th><th>Kanisa</th><th>Mengine</th><th>Jumla</th></tr></thead><tbody></tbody></table>
+  <h3>Matumizi</h3>
+  <table id="pdf-jedwali-matumizi"><thead><tr><th>Tarehe</th><th>Chanzo</th><th>Maelezo</th><th>Kiasi</th></tr></thead><tbody></tbody></table>
+</div>
+
+<!-- PIN MODAL -->
+<div id="pin-modal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3 style="margin-top:0;color:var(--primary);">Thibitisha kwa PIN</h3>
+    <p id="pin-modal-info" style="font-size:13px;"></p>
+    <div class="form-group"><label>Mjumbe wa Baraza:</label><select id="modal-mjumbe-select"></select></div>
+    <div class="form-group"><label>PIN:</label><input type="password" id="modal-mjumbe-pin"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" class="btn" style="background:#64748b;" onclick="fungaPinModal()">Ghairi</button>
+      <button type="button" class="btn" onclick="thibitishaOmbiKwaPin()">Thibitisha</button>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE PREVIEW MODAL -->
+<div id="img-preview-modal" class="modal-backdrop hidden">
+  <div class="img-modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;">
+      <h3 id="img-modal-title" style="margin:0;color:var(--primary);font-size:15px;">Picha ya Tukio</h3>
+      <button type="button" class="btn btn-sm btn-danger" onclick="fungaPichaModal()">Funga</button>
+    </div>
+    <img id="img-modal-src" src="" alt="Tukio">
+    <p id="img-modal-desc" style="font-size:13px;margin:10px 0;"></p>
+    <div style="text-align:right;"><button type="button" class="btn btn-sm btn-success" id="img-modal-download-btn">Download Picha</button></div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_ADMIN={username:"admin",password:"Admin@2026"};
+const DEFAULT_BRAND={name:"KALOVYA SDA CHURCH SYSTEM",subtitle:"Mfumo wa kanisa mahalia kwa ajili ya kurahisisha utendaji kazi wa shughuli za kanisa"};
+const todayStr=new Date().toISOString().slice(0,10);
+const currentYear=new Date().getFullYear().toString();
+
+function getStore(k,fb){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch(e){return fb}}
+function setStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+
+let brandInfo=getStore('mm_brand',{...DEFAULT_BRAND});
+let adminCreds=getStore('mm_admin',{...DEFAULT_ADMIN});
+let watumiajiAccess=getStore('mm_users',[]);
+let washiriki=getStore('mm_washiriki',[]);
+let matoleo=getStore('mm_matoleo',[]);
+let matumizi=getStore('mm_matumizi',[]);
+let maombiPesa=getStore('mm_maombi',[]);
+let wajumbeBaraza=getStore('mm_baraza',[]);
+let matangazo=getStore('mm_matangazo',[{id:1,tarehe:todayStr,kichwa:"Karibu",ujumbe:"Mfumo uko tayari kutumika."}]);
+let rasimuMatangazo=getStore('mm_rasimu_matangazo',[]);
+let wakuuIdaraMajukumu=getStore('mm_idara',[]);
+let hudumaZaMaombi=getStore('mm_huduma_maombi',[]);
+let ratibaMatukio=getStore('mm_ratiba',[]);
+let bajetiKanisa=getStore('mm_bajeti',[]);
+let masomoMahubiri=getStore('mm_masomo',[]);
+let vipaumbeleMwaka=getStore('mm_vipaumbele',[]);
+let pichaMatukio=getStore('mm_picha',[]);
+let mafailiPPT=getStore('mm_ppt',[]);
+let uhamishoRekodi=getStore('mm_uhamisho',[]);
+let haliUshirikaRekodi=getStore('mm_hali_ushirika',[]);
+let vikaoKatibu=getStore('mm_vikao_katibu',[]);
+let sharedKwaBaraza=getStore('mm_shared_baraza',[]);
+let mipangoKaziBaraza=getStore('mm_mipango_baraza',[]);
+let customLogoData=localStorage.getItem('mm_logo')||"";
+
+let currentRole=null,currentUserLabel="",pendingOmbiId=null,lastViewSimu="";
+let deferredInstallPrompt=null;
+
+function undaIkoniSVG(){
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="32" fill="#0b5c7a"/><circle cx="96" cy="96" r="56" fill="#fff"/><text x="96" y="114" font-size="54" font-family="Arial,sans-serif" font-weight="bold" fill="#0b5c7a" text-anchor="middle">K</text></svg>`;
+  return "data:image/svg+xml;base64,"+btoa(unescape(encodeURIComponent(svg)));
+}
+
+function wekaManifestNaSW(){
+  const icon=customLogoData||undaIkoniSVG();
+  const manifest={
+    name:brandInfo.name||DEFAULT_BRAND.name,
+    short_name:"Kalovya SDA",
+    start_url:".",
+    display:"standalone",
+    background_color:"#eef3f6",
+    theme_color:"#0b5c7a",
+    icons:[{src:icon,sizes:"192x192",type:"image/png"}]
+  };
+  const mLink=document.getElementById('pwa-manifest-link');
+  if(mLink){
+    mLink.href="data:application/manifest+json;charset=utf-8,"+encodeURIComponent(JSON.stringify(manifest));
+  }
+  if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+    const swCode=`self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});`;
+    const blob=new Blob([swCode],{type:'application/javascript'});
+    navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+  }
+}
+
+window.addEventListener('beforeinstallprompt',(e)=>{
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  const btn=document.getElementById('pwa-install-btn');
+  if(btn)btn.classList.remove('hidden');
+});
+
+async function sakinishaPWA(){
+  if(!deferredInstallPrompt)return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  const btn=document.getElementById('pwa-install-btn');
+  if(btn)btn.classList.add('hidden');
+}
+
+function nakiliAkaunti(acc,jina){
+  const txt=`${jina} - NMB ${acc}`;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(acc).then(()=>alert(`Imenakiliwa: ${txt}`)).catch(()=>alert(txt));
+  }else{
+    alert(txt);
+  }
+}
+
+function hifadhiKilaKitu(){
+  setStore('mm_brand',brandInfo);setStore('mm_admin',adminCreds);setStore('mm_users',watumiajiAccess);
+  setStore('mm_washiriki',washiriki);setStore('mm_matoleo',matoleo);setStore('mm_matumizi',matumizi);
+  setStore('mm_maombi',maombiPesa);setStore('mm_baraza',wajumbeBaraza);setStore('mm_matangazo',matangazo);
+  setStore('mm_rasimu_matangazo',rasimuMatangazo);setStore('mm_idara',wakuuIdaraMajukumu);
+  setStore('mm_huduma_maombi',hudumaZaMaombi);setStore('mm_ratiba',ratibaMatukio);
+  setStore('mm_bajeti',bajetiKanisa);setStore('mm_masomo',masomoMahubiri);
+  setStore('mm_vipaumbele',vipaumbeleMwaka);setStore('mm_picha',pichaMatukio);
+  setStore('mm_ppt',mafailiPPT);setStore('mm_uhamisho',uhamishoRekodi);
+  setStore('mm_hali_ushirika',haliUshirikaRekodi);setStore('mm_vikao_katibu',vikaoKatibu);
+  setStore('mm_shared_baraza',sharedKwaBaraza);setStore('mm_mipango_baraza',mipangoKaziBaraza);
+}
+
+function formatSimu(s){if(!s)return'';s=String(s).replace(/[\s-]/g,'');if(s.startsWith('0'))return'255'+s.slice(1);if(s.startsWith('+'))return s.slice(1);return s}
+function tumaWhatsApp(txt,simu=""){const c=formatSimu(simu);window.open((c?`https://wa.me/${c}?text=`:`https://wa.me/?text=`)+encodeURIComponent(txt),'_blank')}
+
+function onyeshaJinaLaMfumo(){
+  const n=brandInfo.name||DEFAULT_BRAND.name,s=brandInfo.subtitle||DEFAULT_BRAND.subtitle;
+  document.title=n;
+  document.querySelectorAll('.system-name-heading').forEach(e=>e.textContent=n);
+  document.querySelectorAll('.system-subtitle-text').forEach(e=>e.textContent=s);
+  const p=document.getElementById('pdf-system-name');if(p)p.textContent=n+" — TAARIFA YA FEDHA";
+  const ni=document.getElementById('admin-system-name'),si=document.getElementById('admin-system-subtitle');
+  if(ni)ni.value=n;if(si)si.value=s;
+  wekaManifestNaSW();
+}
+function hifadhiJinaLaMfumo(){
+  const n=document.getElementById('admin-system-name').value.trim();
+  const s=document.getElementById('admin-system-subtitle').value.trim();
+  if(!n)return alert("Weka jina la mfumo.");
+  brandInfo={name:n,subtitle:s||DEFAULT_BRAND.subtitle};hifadhiKilaKitu();onyeshaJinaLaMfumo();alert("Jina limehifadhiwa!");
+}
+function rudishaJinaChaguoMsingi(){brandInfo={...DEFAULT_BRAND};hifadhiKilaKitu();onyeshaJinaLaMfumo()}
+
+function onyeshaLogoZote(){
+  ['login-logo-img','header-logo-img','pdf-logo-img'].forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    if(customLogoData){el.src=customLogoData;el.classList.remove('hidden')}else{el.classList.add('hidden')}
+  });
+}
+function pakiaLogoPicha(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=e=>{customLogoData=e.target.result;try{localStorage.setItem('mm_logo',customLogoData)}catch(x){}onyeshaLogoZote();wekaManifestNaSW()};r.readAsDataURL(f);
+}
+function futaLogoPicha(){customLogoData="";localStorage.removeItem('mm_logo');onyeshaLogoZote();wekaManifestNaSW()}
+
+function fanyaLogin(){
+  const u=document.getElementById('login-username').value.trim();
+  const p=document.getElementById('login-password').value.trim();
+  const err=document.getElementById('login-error-box');err.style.display='none';
+  if(!u||!p){err.textContent="Weka Username na Password.";err.style.display='block';return}
+  if(u.toLowerCase()===adminCreds.username.toLowerCase()&&p===adminCreds.password){
+    currentRole="ADMIN";currentUserLabel=adminCreds.username+" (ADMIN)";return ingiaApp();
+  }
+  const acc=watumiajiAccess.find(a=>a.username.toLowerCase()===u.toLowerCase()&&a.password===p);
+  if(acc){
+    currentRole=acc.role==="USER"?"MUHASIBU":acc.role;
+    currentUserLabel=`${acc.jina} (${currentRole})`;
+    return ingiaApp();
+  }
+  const nu=formatSimu(u),np=formatSimu(p);
+  const ms=washiriki.find(w=>w.simu&&formatSimu(w.simu)===nu&&formatSimu(w.simu)===np);
+  if(ms){currentRole="VIEW";currentUserLabel=`${ms.jina} (VIEW)`;return ingiaApp(ms.simu)}
+  err.textContent="Taarifa si sahihi. Jaribu tena au wasiliana na Admin.";err.style.display='block';
+}
+
+function ingiaApp(simu=""){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app-shell').style.display='block';
+  document.getElementById('current-user-badge').textContent="USER: "+currentUserLabel;
+  document.querySelectorAll('.admin-only').forEach(e=>e.classList.toggle('hidden',currentRole!=="ADMIN"));
+
+  let allowedTabs=[];
+  if(currentRole==="ADMIN") allowedTabs=['ingiza-matoleo','matumizi-baraza','ripoti','washiriki','huduma-kanisa','katibu-panel','baraza-panel','akaunti-mshiriki','admin-panel'];
+  else if(currentRole==="SECRETARY") allowedTabs=['katibu-panel','washiriki','huduma-kanisa'];
+  else if(currentRole==="BOARD") allowedTabs=['baraza-panel','matumizi-baraza','ripoti'];
+  else if(currentRole==="MUHASIBU") allowedTabs=['ingiza-matoleo','matumizi-baraza','ripoti'];
+  else allowedTabs=['akaunti-mshiriki'];
+
+  document.querySelectorAll('#main-nav button').forEach(b=>b.classList.toggle('hidden',!allowedTabs.includes(b.dataset.tab)));
+  const startTab=allowedTabs[0];
+  openTab(startTab,document.querySelector(`#main-nav button[data-tab="${startTab}"]`));
+  if(simu){document.getElementById('view-simu-input').value=simu;funguaAkauntiMshiriki()}
+  onyeshaMatangazo();onyeshaJinaLaMfumo();onyeshaLogoZote();
+}
+
+function tokaKwenyeMfumo(){
+  currentRole=null;document.getElementById('app-shell').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+}
+
+function openTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('#main-nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');if(btn)btn.classList.add('active');
+  if(id==='ripoti')onyeshaRipoti();
+  if(id==='matumizi-baraza'){onyeshaMaombi();onyeshaMatumizi();onyeshaBaraza()}
+  if(id==='washiriki')onyeshaWashiriki();
+  if(id==='huduma-kanisa'){onyeshaIdaraMajukumu();onyeshaHudumaMaombi();onyeshaRatibaMatukio();onyeshaBajetiKanisa();onyeshaMasomoAdmin();onyeshaPPTAdmin();onyeshaPichaAdmin();onyeshaVipaumbeleAdmin()}
+  if(id==='katibu-panel')onyeshaKatibuPanel();
+  if(id==='baraza-panel')onyeshaBarazaPanel();
+  if(id==='akaunti-mshiriki')onyeshaUkurasaView();
+  if(id==='admin-panel'){onyeshaJinaLaMfumo();onyeshaAkaunti();onyeshaMatangazoAdmin()}
+}
+
+function sasishaDatalist(){
+  const dl=document.getElementById('orodha-majina');
+  dl.innerHTML=washiriki.map(w=>`<option value="${w.jina}">`).join('');
+}
+function jazaNambaSimu(){
+  const j=document.getElementById('jina-mtoaji').value.trim().toLowerCase();
+  const f=washiriki.find(w=>w.jina.toLowerCase()===j);
+  if(f){
+    if(f.simu)document.getElementById('simu-mtoaji').value=f.simu;
+    if(f.ainaMtoaji)document.getElementById('aina-mtoaji').value=f.ainaMtoaji;
+  }
+}
+
+function kokotoaMgawanyo(){
+  const a=document.getElementById('aina-zaka-sadaka').value;
+  const k=parseFloat(document.getElementById('kiasi-zaka-sadaka').value)||0;
+  const box=document.getElementById('matokeo-mgawanyo');
+  if(a==='none'||k<=0){box.style.display='none';return{zaka:0,field:0,kanisa:0}}
+  let zaka=0,field=0,kanisa=0;
+  if(a==='zaka_na_sadaka'){zaka=k*0.5;field=(k*0.5)*0.5;kanisa=(k*0.5)*0.5}
+  else if(a==='zaka_tu'){zaka=k}
+  else if(a==='sadaka_tu'){field=k*0.5;kanisa=k*0.5}
+  box.style.display='block';
+  box.innerHTML=`Zaka: <b>${zaka.toLocaleString()}</b> | Field (50%): <b>${field.toLocaleString()}</b> | Kanisa (50%): <b>${kanisa.toLocaleString()}</b>`;
+  return{zaka,field,kanisa};
+}
+
+function hifadhiToleo(){
+  const tarehe=document.getElementById('tarehe-toleo').value;
+  const jina=document.getElementById('jina-mtoaji').value.trim();
+  const ainaMtoaji=document.getElementById('aina-mtoaji').value||'Mtu Mzima';
+  const simu=document.getElementById('simu-mtoaji').value.trim();
+  if(!tarehe||!jina)return alert("Weka Tarehe na Jina.");
+  const idx=washiriki.findIndex(w=>w.jina.toLowerCase()===jina.toLowerCase());
+  if(idx===-1)washiriki.push({jina,simu,ainaMtoaji});
+  else{if(simu)washiriki[idx].simu=simu;washiriki[idx].ainaMtoaji=ainaMtoaji}
+  sasishaDatalist();
+  const mg=kokotoaMgawanyo();let jm=0,mm=[];
+  document.querySelectorAll('.matoleo-mengine,.shule-sabato').forEach(i=>{const v=parseFloat(i.value)||0;if(v>0){jm+=v;mm.push(`${i.dataset.jina}: ${v.toLocaleString()}`)}});
+  const omj=document.getElementById('other-matoleo-jina').value.trim(),omk=parseFloat(document.getElementById('other-matoleo-kiasi').value)||0;
+  if(omk>0){jm+=omk;mm.push(`${omj||'Other'}: ${omk.toLocaleString()}`)}
+  const osj=document.getElementById('other-ss-jina').value.trim(),osk=parseFloat(document.getElementById('other-ss-kiasi').value)||0;
+  if(osk>0){jm+=osk;mm.push(`SS-${osj||'Other'}: ${osk.toLocaleString()}`)}
+  const jumla=mg.zaka+mg.field+mg.kanisa+jm;
+  if(jumla<=0)return alert("Weka kiasi cha toleo.");
+  matoleo.push({id:Date.now(),tarehe,jina,ainaMtoaji,simu,zaka:mg.zaka,field:mg.field,kanisa:mg.kanisa,mengine:jm,maelezoMengine:mm.join(', '),jumla});
+  hifadhiKilaKitu();alert(`Matoleo ya ${jina} (${ainaMtoaji}, ${jumla.toLocaleString()} TZS) yamehifadhiwa!`);
+  document.getElementById('jina-mtoaji').value='';document.getElementById('simu-mtoaji').value='';
+  document.getElementById('kiasi-zaka-sadaka').value='';document.getElementById('matokeo-mgawanyo').style.display='none';
+  document.querySelectorAll('.matoleo-mengine,.shule-sabato').forEach(i=>i.value='');
+}
+
+function sajiliMjumbeBaraza(){
+  const jina=document.getElementById('mjumbe-jina').value.trim(),nafasi=document.getElementById('mjumbe-nafasi').value.trim(),simu=document.getElementById('mjumbe-simu').value.trim(),pin=document.getElementById('mjumbe-pin').value.trim();
+  if(!jina||!nafasi||!pin)return alert("Jaza jina, nafasi na PIN.");
+  wajumbeBaraza.push({id:Date.now(),jina,nafasi,simu,pin});hifadhiKilaKitu();
+  document.getElementById('mjumbe-jina').value='';document.getElementById('mjumbe-nafasi').value='';document.getElementById('mjumbe-simu').value='';document.getElementById('mjumbe-pin').value='';
+  onyeshaBaraza();
+}
+function onyeshaBaraza(){
+  document.querySelector('#jedwali-baraza tbody').innerHTML=wajumbeBaraza.map(m=>{
+    const mc=matoleo.filter(t=>t.jina.toLowerCase()===m.jina.toLowerCase()).reduce((a,b)=>a+b.jumla,0);
+    return `<tr><td><b>${m.jina}</b></td><td>${m.nafasi}</td><td>${m.simu||'-'}</td><td>${currentRole==="ADMIN"?m.pin:'••••'}</td><td>${mc.toLocaleString()}</td><td>${currentRole==="ADMIN"?`<button class="btn btn-sm btn-danger" onclick="futaBaraza(${m.id})">Futa</button>`:'-'}</td></tr>`;
+  }).join('');
+}
+function futaBaraza(id){wajumbeBaraza=wajumbeBaraza.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaBaraza()}
+
+function tumaOmbiPesa(){
+  const tarehe=document.getElementById('tarehe-ombi').value||todayStr,mwombaji=document.getElementById('mwombaji-jina').value.trim(),kiasi=parseFloat(document.getElementById('kiasi-ombi').value)||0,sababu=document.getElementById('sababu-ombi').value.trim();
+  if(!mwombaji||kiasi<=0||!sababu)return alert("Jaza taarifa zote.");
+  maombiPesa.unshift({id:Date.now(),tarehe,mwombaji,kiasi,sababu,hali:"INASUBIRI",aliyethibitisha:null,amepokea:false,malipoMuhasibu:null});
+  hifadhiKilaKitu();document.getElementById('mwombaji-jina').value='';document.getElementById('kiasi-ombi').value='';document.getElementById('sababu-ombi').value='';
+  onyeshaMaombi();onyeshaBarazaPanel();
+}
+
+function funguaPinModal(id){
+  if(!wajumbeBaraza.length)return alert("Sajili mjumbe wa baraza kwanza (kwenye Tab 2: Matumizi & Baraza).");
+  pendingOmbiId=id;const o=maombiPesa.find(x=>x.id===id);
+  document.getElementById('pin-modal-info').textContent=`${o.mwombaji} — ${o.kiasi.toLocaleString()} TZS`;
+  document.getElementById('modal-mjumbe-select').innerHTML=wajumbeBaraza.map(m=>`<option value="${m.id}">${m.jina} (${m.nafasi})</option>`).join('');
+  document.getElementById('modal-mjumbe-pin').value='';document.getElementById('pin-modal').classList.remove('hidden');
+}
+function fungaPinModal(){pendingOmbiId=null;document.getElementById('pin-modal').classList.add('hidden')}
+function thibitishaOmbiKwaPin(){
+  const mid=parseInt(document.getElementById('modal-mjumbe-select').value,10),pin=document.getElementById('modal-mjumbe-pin').value.trim();
+  const m=wajumbeBaraza.find(x=>x.id===mid),o=maombiPesa.find(x=>x.id===pendingOmbiId);
+  if(!m||m.pin!==pin)return alert("PIN si sahihi!");
+  o.hali="IMEPITISHWA";o.aliyethibitisha=`${m.jina} (${m.nafasi})`;hifadhiKilaKitu();fungaPinModal();
+  onyeshaMaombi();onyeshaBarazaPanel();
+}
+function rekodiMalipoKwaMuhasibu(id){
+  const o=maombiPesa.find(x=>x.id===id);if(!o)return;
+  const kiasiInput=prompt(`Weka kiasi kilicholipwa kwa MUHASIBU (${o.mwombaji}):`,o.kiasi);
+  if(kiasiInput===null)return;
+  const kiasiLipwa=parseFloat(kiasiInput);
+  if(isNaN(kiasiLipwa)||kiasiLipwa<=0)return alert("Weka kiasi sahihi.");
+  o.malipoMuhasibu={kiasi:kiasiLipwa,tarehe:todayStr,mlipaji:currentUserLabel};
+  o.hali="IMELIPWA (MUHASIBU)";
+  matumizi.unshift({id:Date.now(),tarehe:todayStr,chanzo:o.mwombaji,kiasi:kiasiLipwa,maelezo:`Malipo ya ombi kwa Muhasibu: ${o.sababu}`});
+  hifadhiKilaKitu();onyeshaMaombi();onyeshaMatumizi();onyeshaBarazaPanel();
+}
+function kiriKupokeaPesa(id){const o=maombiPesa.find(x=>x.id===id);if(o){o.amepokea=true;o.hali="IMEPOKELEWA";hifadhiKilaKitu();onyeshaMaombi();onyeshaBarazaPanel()}}
+function futaOmbi(id){maombiPesa=maombiPesa.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaMaombi();onyeshaBarazaPanel()}
+
+function onyeshaMaombi(){
+  document.querySelector('#jedwali-maombi tbody').innerHTML=maombiPesa.map(i=>`<tr>
+    <td>${i.tarehe}</td><td><b>${i.mwombaji}</b></td><td>${i.sababu}</td><td>${i.kiasi.toLocaleString()}</td>
+    <td><b>${i.hali}</b>${i.aliyethibitisha?`<br><small>Approved: ${i.aliyethibitisha}</small>`:''}${i.malipoMuhasibu?`<br><small style="color:var(--success);font-weight:bold;">Malipo Muhasibu: ${i.malipoMuhasibu.kiasi.toLocaleString()} TZS (${i.malipoMuhasibu.tarehe})</small>`:''}</td>
+    <td>
+      ${!i.aliyethibitisha?`<button class="btn btn-sm" onclick="funguaPinModal(${i.id})">Approve (PIN)</button> `:''}
+      ${!i.malipoMuhasibu?`<button class="btn btn-sm btn-success" onclick="rekodiMalipoKwaMuhasibu(${i.id})">Malipo Muhasibu</button> `:''}
+      ${!i.amepokea?`<button class="btn btn-sm btn-info" onclick="kiriKupokeaPesa(${i.id})">Kiri Kupokea</button>`:'✓ Imepokelewa'}
+    </td>
+    <td class="admin-only ${currentRole==='ADMIN'?'':'hidden'}"><button class="btn btn-sm btn-danger" onclick="futaOmbi(${i.id})">Futa</button></td>
+  </tr>`).join('');
+}
+
+function hifadhiMatumizi(){
+  const tarehe=document.getElementById('tarehe-matumizi').value,chanzo=document.getElementById('chanzo-matumizi').value,kiasi=parseFloat(document.getElementById('kiasi-matumizi').value)||0,maelezo=document.getElementById('maelezo-matumizi').value.trim();
+  if(kiasi<=0||!maelezo)return alert("Jaza kiasi na maelezo.");
+  matumizi.push({id:Date.now(),tarehe,chanzo,kiasi,maelezo});hifadhiKilaKitu();
+  document.getElementById('kiasi-matumizi').value='';document.getElementById('maelezo-matumizi').value='';onyeshaMatumizi();
+}
+function onyeshaMatumizi(){
+  document.querySelector('#jedwali-matumizi tbody').innerHTML=matumizi.map(m=>{
+    const links=wajumbeBaraza.filter(w=>w.simu).map(w=>`<button class="btn-whatsapp" onclick="shareMatumiziMjumbe(${m.id},${w.id})">WA: ${w.jina.split(' ')[0]}</button>`).join(' ');
+    return `<tr><td>${m.tarehe}</td><td>${m.chanzo}</td><td>${m.maelezo}</td><td><b>${m.kiasi.toLocaleString()}</b></td><td>${links||'-'}</td><td class="admin-only ${currentRole==='ADMIN'?'':'hidden'}"><button class="btn btn-sm btn-danger" onclick="futaMatumizi(${m.id})">Futa</button></td></tr>`;
+  }).join('');
+}
+function shareMatumiziMjumbe(mid,wid){
+  const m=matumizi.find(x=>x.id===mid),w=wajumbeBaraza.find(x=>x.id===wid);if(!m||!w)return;
+  tumaWhatsApp(`TAARIFA YA MATUMIZI (${brandInfo.name}):\nTarehe: ${m.tarehe}\nChanzo: ${m.chanzo}\nKiasi: ${m.kiasi.toLocaleString()} TZS\nMaelezo: ${m.maelezo}`,w.simu);
+}
+function futaMatumizi(id){matumizi=matumizi.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaMatumizi()}
+
+function pataDataChujwa(){
+  const k=document.getElementById('filter-kuanzia').value,mp=document.getElementById('filter-mpaka').value;
+  const ainaEl=document.getElementById('filter-aina-mtoaji');
+  const aina=ainaEl?ainaEl.value:'all';
+  const mc=matoleo.filter(r=>(!k||r.tarehe>=k)&&(!mp||r.tarehe<=mp)&&(aina==='all'||(r.ainaMtoaji||'Mtu Mzima')===aina));
+  const uc=matumizi.filter(m=>(!k||m.tarehe>=k)&&(!mp||m.tarehe<=mp));
+  let totZaka=0,totField=0,totKanisa=0,totMengine=0,totMatumizi=0;
+  mc.forEach(r=>{totZaka+=r.zaka;totField+=r.field;totKanisa+=r.kanisa;totMengine+=r.mengine});
+  uc.forEach(m=>totMatumizi+=m.kiasi);
+  return{k,mp,aina,mc,uc,totZaka,totField,totKanisa,totMengine,totMatumizi,salio:(totKanisa+totMengine)-totMatumizi};
+}
+
+function onyeshaRipoti(){
+  const d=pataDataChujwa();
+  document.querySelector('#jedwali-ripoti tbody').innerHTML=d.mc.map(r=>{
+    const aina=r.ainaMtoaji||'Mtu Mzima';
+    const tagClass=aina==='Mtoto'?'tag-child':'tag-adult';
+    return `<tr>
+      <td>${r.tarehe}</td><td><b>${r.jina}</b><br><small>${r.simu||''}</small></td>
+      <td><span class="status-tag ${tagClass}">${aina}</span></td>
+      <td>${r.zaka.toLocaleString()}</td><td>${r.field.toLocaleString()}</td><td>${r.kanisa.toLocaleString()}</td>
+      <td>${r.mengine.toLocaleString()}</td><td><b>${r.jumla.toLocaleString()}</b></td>
+      <td>${r.simu?`<button class="btn-whatsapp" onclick="shareFeedbackMtoaji(${r.id})">WhatsApp</button>`:'-'}</td>
+      <td class="admin-only ${currentRole==='ADMIN'?'':'hidden'}"><button class="btn btn-sm btn-danger" onclick="futaToleo(${r.id})">Futa</button></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('sum-zaka').textContent=d.totZaka.toLocaleString()+' TZS';
+  document.getElementById('sum-field').textContent=d.totField.toLocaleString()+' TZS';
+  document.getElementById('sum-kanisa').textContent=d.totKanisa.toLocaleString()+' TZS';
+  document.getElementById('sum-mengine').textContent=d.totMengine.toLocaleString()+' TZS';
+  document.getElementById('sum-matumizi').textContent=d.totMatumizi.toLocaleString()+' TZS';
+  document.getElementById('sum-salio').textContent=d.salio.toLocaleString()+' TZS';
+}
+
+function shareFeedbackMtoaji(id){
+  const r=matoleo.find(x=>x.id===id);if(!r)return;
+  tumaWhatsApp(`Bwana asifiwe ${r.jina}. ${brandInfo.name} unashukuru kwa mchango wako (${r.tarehe}) wa Jumla ${r.jumla.toLocaleString()} TZS. Mungu akubariki.`,r.simu);
+}
+
+function shareRipotiWhatsApp(){
+  const d=pataDataChujwa();
+  let txt=`*${brandInfo.name} — TAARIFA YA FEDHA*\nAina: ${d.aina}\nZaka: ${d.totZaka.toLocaleString()} TZS\nField (50%): ${d.totField.toLocaleString()} TZS\nKanisa (50%): ${d.totKanisa.toLocaleString()} TZS\nMengine & SS: ${d.totMengine.toLocaleString()} TZS\nMatumizi: ${d.totMatumizi.toLocaleString()} TZS\n*Salio: ${d.salio.toLocaleString()} TZS*\n\n*Orodha ya Matoleo:*\n`;
+  d.mc.slice(0,25).forEach((r,i)=>txt+=`${i+1}. [${r.tarehe}] ${r.jina} (${r.ainaMtoaji||'Mtu Mzima'}): ${r.jumla.toLocaleString()} TZS\n`);
+  tumaWhatsApp(txt);
+}
+
+function shareWashirikiWhatsApp(){
+  if(!washiriki.length)return alert("Hakuna washiriki.");
+  let txt=`*${brandInfo.name} — ORODHA YA WASHIRIKI*\n`;
+  washiriki.forEach((w,i)=>txt+=`${i+1}. ${w.jina} (${w.ainaMtoaji||'Mtu Mzima'}, ${w.simu||'-'})\n`);
+  tumaWhatsApp(txt);
+}
+
+function futaFilter(){document.getElementById('filter-kuanzia').value='';document.getElementById('filter-mpaka').value='';const a=document.getElementById('filter-aina-mtoaji');if(a)a.value='all';onyeshaRipoti()}
+function futaToleo(id){matoleo=matoleo.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaRipoti()}
+
+function onyeshaWashiriki(){
+  document.querySelector('#jedwali-washiriki tbody').innerHTML=washiriki.map((w,i)=>{
+    const jm=matoleo.filter(t=>t.jina.toLowerCase()===w.jina.toLowerCase()).reduce((a,b)=>a+b.jumla,0);
+    const aina=w.ainaMtoaji||'Mtu Mzima';
+    return `<tr><td><b>${w.jina}</b></td><td><span class="status-tag ${aina==='Mtoto'?'tag-child':'tag-adult'}">${aina}</span></td><td>${w.simu||'-'}</td><td>${jm.toLocaleString()} TZS</td><td class="admin-only ${currentRole==='ADMIN'?'':'hidden'}"><button class="btn btn-sm btn-danger" onclick="futaMshiriki(${i})">Futa</button></td></tr>`;
+  }).join('');
+}
+function futaMshiriki(i){washiriki.splice(i,1);sasishaDatalist();hifadhiKilaKitu();onyeshaWashiriki()}
+
+/* TAB 5 */
+function hifadhiMkuuNaJukumu(){
+  const idara=document.getElementById('idara-jina').value.trim(),mkuu=document.getElementById('mkuu-idara-jina').value.trim(),simu=document.getElementById('mkuu-idara-simu').value.trim(),tarehe=document.getElementById('jukuu-tarehe').value||todayStr,maelezo=document.getElementById('jukuu-maelezo').value.trim();
+  if(!idara||!mkuu||!maelezo)return alert("Jaza Idara, Mkuu wa Idara na Jukumu.");
+  wakuuIdaraMajukumu.unshift({id:Date.now(),idara,mkuu,simu,tarehe,maelezo,imekamilika:false});
+  hifadhiKilaKitu();document.getElementById('idara-jina').value='';document.getElementById('mkuu-idara-jina').value='';document.getElementById('mkuu-idara-simu').value='';document.getElementById('jukuu-maelezo').value='';
+  onyeshaIdaraMajukumu();
+}
+function wasilishaTangazoKwaKatibu(){
+  const idara=document.getElementById('rasimu-tangazo-idara').value.trim()||currentUserLabel;
+  const kichwa=document.getElementById('rasimu-tangazo-kichwa').value.trim();
+  const ujumbe=document.getElementById('rasimu-tangazo-ujumbe').value.trim();
+  if(!kichwa||!ujumbe)return alert("Weka kichwa na ujumbe wa tangazo la kuwasilisha kwa Katibu.");
+  rasimuMatangazo.unshift({id:Date.now(),tarehe:todayStr,idara,kichwa,ujumbe});
+  hifadhiKilaKitu();
+  document.getElementById('rasimu-tangazo-kichwa').value='';document.getElementById('rasimu-tangazo-ujumbe').value='';
+  alert("Tangazo limewasilishwa kwa Katibu wa Kanisa!");
+}
+function badiliHaliJukumu(id){const x=wakuuIdaraMajukumu.find(i=>i.id===id);if(x){x.imekamilika=!x.imekamilika;hifadhiKilaKitu();onyeshaIdaraMajukumu()}}
+function shareJukumuWA(id){const x=wakuuIdaraMajukumu.find(i=>i.id===id);if(x)tumaWhatsApp(`*${brandInfo.name} — JUKUMU LA IDARA*\nIdara: ${x.idara}\nMkuu: ${x.mkuu}\nJukumu/Taarifa: ${x.maelezo}\nMwisho: ${x.tarehe}`,x.simu)}
+function futaJukumu(id){wakuuIdaraMajukumu=wakuuIdaraMajukumu.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaIdaraMajukumu()}
+function onyeshaIdaraMajukumu(){
+  document.querySelector('#jedwali-idara-majukumu tbody').innerHTML=wakuuIdaraMajukumu.map(x=>`<tr>
+    <td><b>${x.idara}</b></td><td>${x.mkuu}<br><small>${x.simu||''}</small></td><td>${x.maelezo}</td><td>${x.tarehe}</td>
+    <td><span class="status-tag ${x.imekamilika?'tag-done':'tag-pending'}">${x.imekamilika?'IMEKAMILIKA':'INAENDELEA'}</span></td>
+    <td><button class="btn btn-sm btn-info" onclick="badiliHaliJukumu(${x.id})">Hali</button> <button class="btn-whatsapp" onclick="shareJukumuWA(${x.id})">WA</button> ${currentRole==='ADMIN'?`<button class="btn btn-sm btn-danger" onclick="futaJukumu(${x.id})">Futa</button>`:''}</td>
+  </tr>`).join('');
+}
+
+function hifadhiOmbiLaMaombi(){
+  const tarehe=document.getElementById('maombi-tarehe').value||todayStr,mwombaji=document.getElementById('maombi-mwombaji').value.trim(),aina=document.getElementById('maombi-aina').value,maelezo=document.getElementById('maombi-maelezo').value.trim();
+  if(!mwombaji||!maelezo)return alert("Jaza jina na maelezo ya ombi.");
+  hudumaZaMaombi.unshift({id:Date.now(),tarehe,mwombaji,aina,maelezo,yameombewa:false});
+  hifadhiKilaKitu();document.getElementById('maombi-mwombaji').value='';document.getElementById('maombi-maelezo').value='';onyeshaHudumaMaombi();
+}
+function wekaYameombewa(id){const x=hudumaZaMaombi.find(i=>i.id===id);if(x){x.yameombewa=!x.yameombewa;hifadhiKilaKitu();onyeshaHudumaMaombi()}}
+function shareMaombiWA(id){const x=hudumaZaMaombi.find(i=>i.id===id);if(x)tumaWhatsApp(`*${brandInfo.name} — HUDUMA YA MAOMBI*\nMwombaji: ${x.mwombaji}\nAina: ${x.aina}\nOmbi: ${x.maelezo}`)}
+function futaMaombi(id){hudumaZaMaombi=hudumaZaMaombi.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaHudumaMaombi()}
+function onyeshaHudumaMaombi(){
+  document.querySelector('#jedwali-huduma-maombi tbody').innerHTML=hudumaZaMaombi.map(x=>`<tr>
+    <td>${x.tarehe}</td><td><b>${x.mwombaji}</b></td><td>${x.aina}</td><td>${x.maelezo}</td>
+    <td><span class="status-tag ${x.yameombewa?'tag-done':'tag-pending'}">${x.yameombewa?'YAMEOMBEWA':'YANAOMBEWA'}</span></td>
+    <td><button class="btn btn-sm btn-success" onclick="wekaYameombewa(${x.id})">Ombea</button> <button class="btn-whatsapp" onclick="shareMaombiWA(${x.id})">WA</button> ${currentRole==='ADMIN'?`<button class="btn btn-sm btn-danger" onclick="futaMaombi(${x.id})">Futa</button>`:''}</td>
+  </tr>`).join('');
+}
+
+function hifadhiRatibaTukio(){
+  const tarehe=document.getElementById('ratiba-tarehe').value||todayStr,muda=document.getElementById('ratiba-muda').value||'-',kichwa=document.getElementById('ratiba-kichwa').value.trim(),mahali=document.getElementById('ratiba-mahali').value.trim()||'Kanisani',maelezo=document.getElementById('ratiba-maelezo').value.trim()||'-';
+  if(!kichwa)return alert("Weka jina la ratiba au tukio.");
+  ratibaMatukio.unshift({id:Date.now(),tarehe,muda,kichwa,mahali,maelezo});hifadhiKilaKitu();
+  document.getElementById('ratiba-kichwa').value='';document.getElementById('ratiba-maelezo').value='';onyeshaRatibaMatukio();
+}
+function shareRatibaWA(id){const x=ratibaMatukio.find(i=>i.id===id);if(x)tumaWhatsApp(`*${brandInfo.name} — RATIBA / TUKIO*\nTukio: ${x.kichwa}\nTarehe: ${x.tarehe} (${x.muda})\nMahali: ${x.mahali}\nMaelezo: ${x.maelezo}`)}
+function futaRatiba(id){ratibaMatukio=ratibaMatukio.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaRatibaMatukio()}
+function onyeshaRatibaMatukio(){
+  document.querySelector('#jedwali-ratiba tbody').innerHTML=ratibaMatukio.map(x=>`<tr>
+    <td><b>${x.tarehe}</b><br><small>${x.muda}</small></td><td><b>${x.kichwa}</b></td><td>${x.mahali}</td><td>${x.maelezo}</td>
+    <td><button class="btn-whatsapp" onclick="shareRatibaWA(${x.id})">WA</button> ${currentRole==='ADMIN'?`<button class="btn btn-sm btn-danger" onclick="futaRatiba(${x.id})">Futa</button>`:''}</td>
+  </tr>`).join('');
+}
+
+function hifadhiBajetiKanisa(){
+  const kipindi=document.getElementById('bajeti-kipindi').value.trim()||currentYear,fungu=document.getElementById('bajeti-fungu').value.trim(),kiasi=parseFloat(document.getElementById('bajeti-kiasi').value)||0;
+  if(!fungu||kiasi<=0)return alert("Jaza fungu na kiasi cha bajeti.");
+  bajetiKanisa.unshift({id:Date.now(),kipindi,fungu,kiasi});hifadhiKilaKitu();
+  document.getElementById('bajeti-fungu').value='';document.getElementById('bajeti-kiasi').value='';onyeshaBajetiKanisa();
+}
+function shareBajetiWA(id){
+  const x=bajetiKanisa.find(i=>i.id===id);if(!x)return;
+  const mat=matumizi.filter(m=>m.chanzo.toLowerCase().includes(x.fungu.toLowerCase())).reduce((a,b)=>a+b.kiasi,0);
+  const pct=x.kiasi>0?Math.round((mat/x.kiasi)*100):0;
+  tumaWhatsApp(`*${brandInfo.name} — UTEKELEZAJI WA BAJETI*\nFungu: ${x.fungu} (${x.kipindi})\nBajeti: ${x.kiasi.toLocaleString()} TZS\nMatumizi: ${mat.toLocaleString()} TZS\nSalio: ${(x.kiasi-mat).toLocaleString()} TZS\nUtekelezaji: ${pct}%`);
+}
+function futaBajeti(id){bajetiKanisa=bajetiKanisa.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaBajetiKanisa()}
+function onyeshaBajetiKanisa(){
+  document.querySelector('#jedwali-bajeti tbody').innerHTML=bajetiKanisa.map(x=>{
+    const mat=matumizi.filter(m=>m.chanzo.toLowerCase().includes(x.fungu.toLowerCase())).reduce((a,b)=>a+b.kiasi,0);
+    const sal=x.kiasi-mat;
+    const pct=x.kiasi>0?Math.round((mat/x.kiasi)*100):0;
+    return `<tr><td>${x.kipindi}</td><td><b>${x.fungu}</b></td><td>${x.kiasi.toLocaleString()}</td><td>${mat.toLocaleString()}</td><td style="color:${sal<0?'var(--danger)':'var(--success)'};font-weight:bold;">${sal.toLocaleString()}</td><td><b>${pct}%</b></td><td><button class="btn-whatsapp" onclick="shareBajetiWA(${x.id})">WA</button> ${currentRole==='ADMIN'?`<button class="btn btn-sm btn-danger" onclick="futaBajeti(${x.id})">Futa</button>`:''}</td></tr>`;
+  }).join('');
+}
+
+function hifadhiSomoMahubiri(){
+  const tarehe=document.getElementById('somo-tarehe').value||todayStr,aina=document.getElementById('somo-aina').value,mhubiri=document.getElementById('somo-mhubiri').value.trim()||'-',kichwa=document.getElementById('somo-kichwa').value.trim(),muhtasari=document.getElementById('somo-muhtasari').value.trim();
+  if(!kichwa||!muhtasari)return alert("Jaza kichwa na muhtasari wa somo/mahubiri.");
+  masomoMahubiri.unshift({id:Date.now(),tarehe,aina,mhubiri,kichwa,muhtasari});hifadhiKilaKitu();
+  document.getElementById('somo-mhubiri').value='';document.getElementById('somo-kichwa').value='';document.getElementById('somo-muhtasari').value='';onyeshaMasomoAdmin();
+}
+function futaSomo(id){masomoMahubiri=masomoMahubiri.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaMasomoAdmin()}
+function onyeshaMasomoAdmin(){
+  document.querySelector('#jedwali-masomo-admin tbody').innerHTML=masomoMahubiri.map(x=>`<tr>
+    <td>${x.tarehe}</td><td>${x.aina}</td><td><b>${x.kichwa}</b></td><td>${x.mhubiri}</td><td>${x.muhtasari}</td>
+    <td>${currentRole==='ADMIN'?`<button class="btn btn-sm btn-danger" onclick="futaSomo(${x.id})">Futa</button>`:'-'}</td>
+  </tr>`).join('');
+}
+
+function pakiaFailiPPT(){
+  const tarehe=document.getElementById('ppt-tarehe').value||todayStr,kichwa=document.getElementById('ppt-kichwa').value.trim(),mwalimu=document.getElementById('ppt-mwalimu').value.trim()||'-',inp=document.getElementById('ppt-file'),file=inp.files[0];
+  if(!kichwa||!file)return alert("Weka kichwa cha somo na uchague faili.");
+  const r=new FileReader();
+  r.onload=e=>{
+    mafailiPPT.unshift({id:Date.now(),tarehe,kichwa,mwalimu,fileName:file.name,dataUrl:e.target.result});
+    if(setStore('mm_ppt',mafailiPPT)){document.getElementById('ppt-kichwa').value='';document.getElementById('ppt-mwalimu').value='';inp.value='';onyeshaPPTAdmin();alert("Faili limepakiwa!")}
+    else mafailiPPT.shift();
+  };
+  r.readAsDataURL(file);
+}
+function pakuaFailiPPT(id){const item=mafailiPPT.find(x=>x.id===id);if(!item)return;const a=document.createElement('a');a.href=item.dataUrl;a.download=item.fileName;a.click()}
+function futaFailiPPT(id){mafailiPPT=mafailiPPT.filter(x=>x.id!==id);setStore('mm_ppt',mafailiPPT);onyeshaPPTAdmin()}
+function onyeshaPPTAdmin(){
+  document.querySelector('#jedwali-ppt-admin tbody').innerHTML=mafailiPPT.map(x=>`<tr>
+    <td>${x.tarehe}</td><td><b>${x.kichwa}</b></td><td>${x.mwalimu}</td><td>${x.fileName}</td>
+    <td><button class="btn btn-sm btn-success" onclick="pakuaFailiPPT(${x.id})">Download</button> ${currentRole==='ADMIN'?`<button class="btn btn-sm btn-danger" onclick="futaFailiPPT(${x.id})">Futa</button>`:''}</td>
+  </tr>`).join('');
+}
+
+function pakiaPichaTukio(){
+  const tarehe=document.getElementById('picha-tarehe').value||todayStr,kichwa=document.getElementById('picha-kichwa').value.trim(),maelezo=document.getElementById('picha-maelezo').value.trim()||'-',inp=document.getElementById('picha-file'),file=inp.files[0];
+  if(!kichwa||!file)return alert("Weka kichwa cha tukio na uchague picha.");
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const canvas=document.createElement('canvas'),maxW=900,scale=img.width>maxW?maxW/img.width:1;
+      canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      const compressed=canvas.toDataURL('image/jpeg',0.78);
+      pichaMatukio.unshift({id:Date.now(),tarehe,kichwa,maelezo,src:compressed});
+      if(setStore('mm_picha',pichaMatukio)){document.getElementById('picha-kichwa').value='';document.getElementById('picha-maelezo').value='';inp.value='';onyeshaPichaAdmin();alert("Picha ya tukio imepakiwa!")}
+      else pichaMatukio.shift();
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function angaliaPichaModal(id){const p=pichaMatukio.find(x=>x.id===id);if(!p)return;document.getElementById('img-modal-title').textContent=`${p.kichwa} (${p.tarehe})`;document.getElementById('img-modal-src').src=p.src;document.getElementById('img-modal-desc').textContent=p.maelezo;document.getElementById('img-modal-download-btn').onclick=()=>pakuaPichaTukio(p.id);document.getElementById('img-preview-modal').classList.remove('hidden')}
+function fungaPichaModal(){document.getElementById('img-preview-modal').classList.add('hidden')}
+function pakuaPichaTukio(id){const p=pichaMatukio.find(x=>x.id===id);if(!p)return;const a=document.createElement('a');a.href=p.src;a.download=`${p.kichwa.replace(/\s+/g,'_')}_${p.tarehe}.jpg`;a.click()}
+function futaPichaTukio(id){pichaMatukio=pichaMatukio.filter(x=>x.id!==id);setStore('mm_picha',pichaMatukio);onyeshaPichaAdmin()}
+function onyeshaPichaAdmin(){
+  const box=document.getElementById('admin-picha-gallery');
+  if(!pichaMatukio.length){box.innerHTML='<p style="font-size:12px;color:#64748b;">Hakuna picha za matukio bado.</p>';return}
+  box.innerHTML=pichaMatukio.map(p=>`<div class="photo-card">
+    <div><img src="${p.src}" alt="${p.kichwa}"><div class="photo-title">${p.kichwa}</div><div class="photo-meta">${p.tarehe} — ${p.maelezo}</div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-sm btn-info" onclick="angaliaPichaModal(${p.id})">Angalia</button>
+      <button type="button" class="btn btn-sm btn-success" onclick="pakuaPichaTukio(${p.id})">Download</button>
+      ${currentRole==='ADMIN'?`<button type="button" class="btn btn-sm btn-danger" onclick="futaPichaTukio(${p.id})">Futa</button>`:''}
+    </div>
+  </div>`).join('');
+}
+
+function hifadhiKipaumbele(){
+  const mwaka=document.getElementById('kipaumbele-mwaka').value.trim()||currentYear,eneo=document.getElementById('kipaumbele-eneo').value.trim()||'Kanisa',hali=document.getElementById('kipaumbele-hali').value,lengo=document.getElementById('kipaumbele-lengo').value.trim();
+  if(!lengo)return alert("Andika kipaumbele.");
+  vipaumbeleMwaka.unshift({id:Date.now(),mwaka,eneo,hali,lengo});hifadhiKilaKitu();
+  document.getElementById('kipaumbele-eneo').value='';document.getElementById('kipaumbele-lengo').value='';onyeshaVipaumbeleAdmin();
+}
+function futaKipaumbele(id){vipaumbeleMwaka=vipaumbeleMwaka.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaVipaumbeleAdmin()}
+function onyeshaVipaumbeleAdmin(){
+  document.querySelector('#jedwali-vipaumbele-admin tbody').innerHTML=vipaumbeleMwaka.map(x=>`<tr>
+    <td><b>${x.mwaka}</b></td><td>${x.eneo}</td><td>${x.lengo}</td>
+    <td><span class="status-tag ${x.hali==='Imekamilika'?'tag-done':'tag-pending'}">${x.hali}</span></td>
+    <td>${currentRole==='ADMIN'?`<button class="btn btn-sm btn-danger" onclick="futaKipaumbele(${x.id})">Futa</button>`:'-'}</td>
+  </tr>`).join('');
+}
+
+/* KATIBU WA KANISA */
+function chapishaTangazoKatibu(){
+  const k=document.getElementById('kat-tangazo-kichwa').value.trim();
+  const u=document.getElementById('kat-tangazo-ujumbe').value.trim();
+  if(!k||!u)return alert("Jaza kichwa na ujumbe wa tangazo.");
+  matangazo.unshift({id:Date.now(),tarehe:todayStr,kichwa:k,ujumbe:u});
+  hifadhiKilaKitu();
+  document.getElementById('kat-tangazo-kichwa').value='';document.getElementById('kat-tangazo-ujumbe').value='';
+  onyeshaMatangazo();alert("Tangazo limechapishwa na Katibu!");
+}
+function chapishaRasimuTangazo(id){
+  const r=rasimuMatangazo.find(x=>x.id===id);if(!r)return;
+  matangazo.unshift({id:Date.now(),tarehe:todayStr,kichwa:`${r.kichwa} (${r.idara})`,ujumbe:r.ujumbe});
+  rasimuMatangazo=rasimuMatangazo.filter(x=>x.id!==id);
+  hifadhiKilaKitu();onyeshaMatangazo();onyeshaKatibuPanel();alert("Rasimu ya tangazo imechapishwa!");
+}
+function futaRasimuTangazo(id){rasimuMatangazo=rasimuMatangazo.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaKatibuPanel()}
+
+function hifadhiMshirikiAuUhamisho(){
+  const jina=document.getElementById('kat-ms-jina').value.trim(),simu=document.getElementById('kat-ms-simu').value.trim(),aina=document.getElementById('kat-ms-aina').value,kanisa=document.getElementById('kat-ms-kanisa').value.trim()||'-';
+  if(!jina)return alert("Weka jina la mshiriki.");
+  const idx=washiriki.findIndex(w=>w.jina.toLowerCase()===jina.toLowerCase());
+  if(idx===-1)washiriki.push({jina,simu,ainaMtoaji:'Mtu Mzima'});else if(simu)washiriki[idx].simu=simu;
+  sasishaDatalist();
+  uhamishoRekodi.unshift({id:Date.now(),tarehe:todayStr,jina,simu,aina,kanisa});
+  hifadhiKilaKitu();
+  document.getElementById('kat-ms-jina').value='';document.getElementById('kat-ms-simu').value='';document.getElementById('kat-ms-kanisa').value='';
+  onyeshaKatibuPanel();alert("Taarifa za mshiriki / uhamisho zimehifadhiwa!");
+}
+function shareUhamishoWA(id){
+  const u=uhamishoRekodi.find(x=>x.id===id);if(!u)return;
+  tumaWhatsApp(`*${brandInfo.name} — TAARIFA YA KATIBU (${u.aina})*\nJina: ${u.jina}\nSimu: ${u.simu||'-'}\nKanisa: ${u.kanisa}\nTarehe: ${u.tarehe}`);
+}
+function futaUhamisho(id){uhamishoRekodi=uhamishoRekodi.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaKatibuPanel()}
+
+function hifadhiHaliUshirika(){
+  const tarehe=document.getElementById('kat-hali-tarehe').value||todayStr,jina=document.getElementById('kat-hali-jina').value.trim(),kundi=document.getElementById('kat-hali-kundi').value,sababu=document.getElementById('kat-hali-sababu').value.trim()||'-';
+  if(!jina)return alert("Weka jina la mhusika.");
+  haliUshirikaRekodi.unshift({id:Date.now(),tarehe,jina,kundi,sababu});
+  hifadhiKilaKitu();document.getElementById('kat-hali-jina').value='';document.getElementById('kat-hali-sababu').value='';
+  onyeshaKatibuPanel();
+}
+function futaHaliUshirika(id){haliUshirikaRekodi=haliUshirikaRekodi.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaKatibuPanel()}
+
+function hifadhiKikaoNaMuhtasari(){
+  const tarehe=document.getElementById('kat-kikao-tarehe').value||todayStr,aina=document.getElementById('kat-kikao-aina').value,kichwa=document.getElementById('kat-kikao-kichwa').value.trim(),muhtasari=document.getElementById('kat-kikao-muhtasari').value.trim()||'-',inp=document.getElementById('kat-kikao-file'),file=inp.files[0];
+  if(!kichwa)return alert("Weka agenda/kichwa cha kikao.");
+  const saveItem=(fileName,dataUrl)=>{
+    vikaoKatibu.unshift({id:Date.now(),tarehe,aina,kichwa,muhtasari,fileName:fileName||"",dataUrl:dataUrl||""});
+    if(setStore('mm_vikao_katibu',vikaoKatibu)){
+      document.getElementById('kat-kikao-kichwa').value='';document.getElementById('kat-kikao-muhtasari').value='';inp.value='';
+      onyeshaKatibuPanel();alert("Kikao / muhtasari umehifadhiwa!");
+    }else vikaoKatibu.shift();
+  };
+  if(file){const r=new FileReader();r.onload=e=>saveItem(file.name,e.target.result);r.readAsDataURL(file)}
+  else saveItem("","");
+}
+function shareKikaoKwaBaraza(id){
+  const v=vikaoKatibu.find(x=>x.id===id);if(!v)return;
+  sharedKwaBaraza.unshift({id:Date.now(),tarehe:v.tarehe,aina:v.aina,kichwa:v.kichwa,maelezo:v.muhtasari,fileName:v.fileName,dataUrl:v.dataUrl});
+  setStore('mm_shared_baraza',sharedKwaBaraza);
+  tumaWhatsApp(`*${brandInfo.name} — TAARIFA TOKA KWA KATIBU (${v.aina})*\nAgenda: ${v.kichwa}\nTarehe: ${v.tarehe}\nMuhtasari: ${v.muhtasari}`);
+  alert("Taarifa imeshare-iwa kwa Wajumbe wa Baraza!");
+}
+function pakuaFailiShared(id){
+  const s=sharedKwaBaraza.find(x=>x.id===id);if(!s||!s.dataUrl)return;
+  const a=document.createElement('a');a.href=s.dataUrl;a.download=s.fileName;a.click();
+}
+function futaKikaoKatibu(id){vikaoKatibu=vikaoKatibu.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaKatibuPanel()}
+
+function onyeshaKatibuPanel(){
+  const countBy=(k)=>haliUshirikaRekodi.filter(x=>x.kundi===k).length;
+  document.getElementById('katibu-summary-cards').innerHTML=`
+    <div class="sum-card"><h4>Washiriki</h4><p>${washiriki.length}</p></div>
+    <div class="sum-card"><h4>Wanaohitaji Ubatizo</h4><p>${countBy('Anaohitaji Ubatizo')}</p></div>
+    <div class="sum-card"><h4>Waliobatizwa</h4><p>${countBy('Aliyebatizwa')}</p></div>
+    <div class="sum-card"><h4>Ushirika Ndani / Nje</h4><p>${countBy('Ana Ushirika Ndani ya Kanisa')} / ${countBy('Ana Ushirika Nje ya Kanisa')}</p></div>
+    <div class="sum-card"><h4>Waliohama / Wamekufa</h4><p>${countBy('Aliyehama')} / ${countBy('Aliyekufa')}</p></div>
+    <div class="sum-card" style="border-left-color:var(--danger);"><h4>Rudi Nyuma / Kufutwa</h4><p style="color:var(--danger);">${countBy('Amerudi Nyuma')} / ${countBy('Anahitaji Kufutwa Ushirika')}</p></div>
+  `;
+
+  document.querySelector('#jedwali-rasimu-matangazo tbody').innerHTML=rasimuMatangazo.length
+    ? rasimuMatangazo.map(r=>`<tr><td>${r.tarehe}</td><td><b>${r.idara}</b></td><td><b>${r.kichwa}</b></td><td>${r.ujumbe}</td><td><button class="btn btn-sm btn-success" onclick="chapishaRasimuTangazo(${r.id})">Chapisha</button> <button class="btn btn-sm btn-danger" onclick="futaRasimuTangazo(${r.id})">Futa</button></td></tr>`).join('')
+    : '<tr><td colspan="5">Hakuna rasimu za matangazo zilizowasilishwa na Wakuu wa Idara.</td></tr>';
+
+  document.querySelector('#jedwali-uhamisho-katibu tbody').innerHTML=uhamishoRekodi.map(u=>`<tr>
+    <td>${u.tarehe}</td><td><b>${u.jina}</b></td><td>${u.simu||'-'}</td><td>${u.aina}</td><td>${u.kanisa}</td>
+    <td><button class="btn-whatsapp" onclick="shareUhamishoWA(${u.id})">Share WA</button> <button class="btn btn-sm btn-danger" onclick="futaUhamisho(${u.id})">Futa</button></td>
+  </tr>`).join('');
+
+  document.querySelector('#jedwali-hali-ushirika tbody').innerHTML=haliUshirikaRekodi.map(h=>`<tr>
+    <td>${h.tarehe}</td><td><b>${h.jina}</b></td><td><span class="status-tag tag-pending">${h.kundi}</span></td><td>${h.sababu}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="futaHaliUshirika(${h.id})">Futa</button></td>
+  </tr>`).join('');
+
+  document.querySelector('#jedwali-vikao-katibu tbody').innerHTML=vikaoKatibu.map(v=>`<tr>
+    <td>${v.tarehe}</td><td><b>${v.aina}</b></td><td><b>${v.kichwa}</b><br><small>${v.muhtasari}</small></td>
+    <td>${v.fileName?`<a href="${v.dataUrl}" download="${v.fileName}">${v.fileName}</a>`:'-'}</td>
+    <td><button class="btn btn-sm btn-info" onclick="shareKikaoKwaBaraza(${v.id})">Share kwa Baraza</button></td>
+    <td><button class="btn btn-sm btn-danger" onclick="futaKikaoKatibu(${v.id})">Futa</button></td>
+  </tr>`).join('');
+}
+
+/* WAJUMBE WA BARAZA */
+function tumaOmbiKwaBaraza(){
+  const tarehe=document.getElementById('baraza-ombi-tarehe').value||todayStr,mwombaji=document.getElementById('baraza-ombi-mwombaji').value.trim()||currentUserLabel,kiasi=parseFloat(document.getElementById('baraza-ombi-kiasi').value)||0,sababu=document.getElementById('baraza-ombi-sababu').value.trim();
+  if(kiasi<=0||!sababu)return alert("Jaza kiasi na sababu ya ombi.");
+  maombiPesa.unshift({id:Date.now(),tarehe,mwombaji,kiasi,sababu,hali:"INASUBIRI (BARAZA)",aliyethibitisha:null,amepokea:false,malipoMuhasibu:null});
+  hifadhiKilaKitu();document.getElementById('baraza-ombi-kiasi').value='';document.getElementById('baraza-ombi-sababu').value='';
+  onyeshaBarazaPanel();onyeshaMaombi();
+}
+
+function hifadhiMpangoKazi(){
+  const kichwa=document.getElementById('mpango-kichwa').value.trim(),lengo=parseFloat(document.getElementById('mpango-lengo').value)||0,tekelezwa=parseFloat(document.getElementById('mpango-tekelezwa').value)||0,mhusika=document.getElementById('mpango-mhusika').value.trim()||currentUserLabel;
+  if(!kichwa||lengo<=0)return alert("Jaza mpango kazi na namba lengwa.");
+  mipangoKaziBaraza.unshift({id:Date.now(),kichwa,lengo,tekelezwa,mhusika});
+  hifadhiKilaKitu();document.getElementById('mpango-kichwa').value='';document.getElementById('mpango-lengo').value='';document.getElementById('mpango-tekelezwa').value='';
+  onyeshaBarazaPanel();
+}
+function sasishaUtekelezajiMpango(id){
+  const m=mipangoKaziBaraza.find(x=>x.id===id);if(!m)return;
+  const val=prompt(`Weka namba ya utekelezaji kwa "${m.kichwa}" (Lengo: ${m.lengo}):`,m.tekelezwa);
+  if(val===null)return;
+  const num=parseFloat(val);
+  if(isNaN(num)||num<0)return alert("Weka namba sahihi.");
+  m.tekelezwa=num;hifadhiKilaKitu();onyeshaBarazaPanel();
+}
+function futaMpangoKazi(id){mipangoKaziBaraza=mipangoKaziBaraza.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaBarazaPanel()}
+
+function onyeshaBarazaPanel(){
+  document.querySelector('#jedwali-shared-kwa-baraza tbody').innerHTML=sharedKwaBaraza.length
+    ? sharedKwaBaraza.map(s=>`<tr><td>${s.tarehe}</td><td><b>${s.aina}</b></td><td><b>${s.kichwa}</b></td><td>${s.maelezo}</td><td>${s.dataUrl?`<button class="btn btn-sm btn-success" onclick="pakuaFailiShared(${s.id})">Download (${s.fileName})</button>`:'-'}</td></tr>`).join('')
+    : '<tr><td colspan="5">Hakuna taarifa zilizoshare-iwa na Katibu bado.</td></tr>';
+
+  document.querySelector('#jedwali-maombi-baraza tbody').innerHTML=maombiPesa.length
+    ? maombiPesa.map(i=>`<tr>
+        <td>${i.tarehe}</td><td><b>${i.mwombaji}</b></td><td>${i.sababu}</td><td>${i.kiasi.toLocaleString()}</td>
+        <td><b>${i.hali}</b>${i.aliyethibitisha?`<br><small>Approved: ${i.aliyethibitisha}</small>`:''}${i.malipoMuhasibu?`<br><small style="color:var(--success);font-weight:bold;">Malipo Muhasibu: ${i.malipoMuhasibu.kiasi.toLocaleString()} TZS</small>`:''}</td>
+        <td>
+          ${!i.aliyethibitisha?`<button class="btn btn-sm" onclick="funguaPinModal(${i.id})">Approve (PIN)</button> `:''}
+          ${!i.malipoMuhasibu?`<button class="btn btn-sm btn-success" onclick="rekodiMalipoKwaMuhasibu(${i.id})">Malipo Muhasibu</button>`:'✓ Imelipwa'}
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="6">Hakuna maombi ya fedha kwa sasa.</td></tr>';
+
+  document.querySelector('#jedwali-mpango-kazi tbody').innerHTML=mipangoKaziBaraza.length
+    ? mipangoKaziBaraza.map(m=>{
+        const pct=m.lengo>0?Math.min(100,Math.round((m.tekelezwa/m.lengo)*100)):0;
+        return `<tr>
+          <td><b>${m.kichwa}</b></td><td>${m.mhusika}</td><td>${m.lengo}</td><td><b>${m.tekelezwa}</b></td>
+          <td><b>${pct}%</b><div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div></td>
+          <td><button class="btn btn-sm btn-info" onclick="sasishaUtekelezajiMpango(${m.id})">Ingiza Namba</button></td>
+          <td><button class="btn btn-sm btn-danger" onclick="futaMpangoKazi(${m.id})">Futa</button></td>
+        </tr>`;
+      }).join('')
+    : '<tr><td colspan="7">Hakuna mpango kazi uliowekwa bado.</td></tr>';
+
+  document.getElementById('baraza-view-matangazo').innerHTML=matangazo.map(t=>`<div class="notif-item"><div><b>[${t.tarehe}] ${t.kichwa}:</b> ${t.ujumbe}</div></div>`).join('');
+  document.querySelector('#baraza-view-vipaumbele tbody').innerHTML=vipaumbeleMwaka.map(x=>`<tr><td><b>${x.mwaka}</b></td><td>${x.eneo}</td><td>${x.lengo}</td><td><span class="status-tag ${x.hali==='Imekamilika'?'tag-done':'tag-pending'}">${x.hali}</span></td></tr>`).join('');
+  document.querySelector('#baraza-view-bajeti tbody').innerHTML=bajetiKanisa.map(x=>{
+    const mat=matumizi.filter(m=>m.chanzo.toLowerCase().includes(x.fungu.toLowerCase())).reduce((a,b)=>a+b.kiasi,0);
+    const sal=x.kiasi-mat;const pct=x.kiasi>0?Math.round((mat/x.kiasi)*100):0;
+    return `<tr><td>${x.kipindi}</td><td><b>${x.fungu}</b></td><td>${x.kiasi.toLocaleString()}</td><td>${mat.toLocaleString()}</td><td>${sal.toLocaleString()}</td><td><b>${pct}%</b></td></tr>`;
+  }).join('');
+  document.querySelector('#baraza-view-masomo tbody').innerHTML=masomoMahubiri.map(x=>`<tr><td>${x.tarehe}</td><td>${x.aina}</td><td><b>${x.kichwa}</b></td><td>${x.mhubiri}</td><td>${x.muhtasari}</td></tr>`).join('');
+  document.querySelector('#baraza-view-ppt tbody').innerHTML=mafailiPPT.map(x=>`<tr><td>${x.tarehe}</td><td><b>${x.kichwa}</b></td><td>${x.fileName}</td><td><button type="button" class="btn btn-sm btn-success" onclick="pakuaFailiPPT(${x.id})">Download</button></td></tr>`).join('');
+  document.getElementById('baraza-view-picha').innerHTML=pichaMatukio.map(p=>`<div class="photo-card"><div><img src="${p.src}" alt="${p.kichwa}"><div class="photo-title">${p.kichwa}</div><div class="photo-meta">${p.tarehe}</div></div><div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm btn-info" onclick="angaliaPichaModal(${p.id})">Angalia</button><button type="button" class="btn btn-sm btn-success" onclick="pakuaPichaTukio(${p.id})">Download</button></div></div>`).join('');
+}
+
+/* UKURASA WA VIEW */
+function onyeshaUkurasaView(){
+  const mBox=document.getElementById('view-matangazo-list');
+  mBox.innerHTML=matangazo.length?matangazo.map(t=>`<div class="notif-item"><div><b>[${t.tarehe}] ${t.kichwa}:</b> ${t.ujumbe}</div></div>`).join(''):'<p style="font-size:13px;color:#64748b;">Hakuna matangazo kwa sasa.</p>';
+  document.querySelector('#view-jedwali-masomo tbody').innerHTML=masomoMahubiri.length?masomoMahubiri.map(x=>`<tr><td>${x.tarehe}</td><td>${x.aina}</td><td><b>${x.kichwa}</b></td><td>${x.mhubiri}</td><td>${x.muhtasari}</td></tr>`).join(''):'<tr><td colspan="5">Hakuna masomo au mahubiri yaliyowekwa bado.</td></tr>';
+  document.querySelector('#view-jedwali-ppt tbody').innerHTML=mafailiPPT.length?mafailiPPT.map(x=>`<tr><td>${x.tarehe}</td><td><b>${x.kichwa}</b></td><td>${x.mwalimu}</td><td>${x.fileName}</td><td><button type="button" class="btn btn-sm btn-success" onclick="pakuaFailiPPT(${x.id})">Download</button></td></tr>`).join(''):'<tr><td colspan="5">Hakuna faili la PPT lililopakiwa bado.</td></tr>';
+  const gBox=document.getElementById('view-picha-gallery');
+  gBox.innerHTML=pichaMatukio.length?pichaMatukio.map(p=>`<div class="photo-card"><div><img src="${p.src}" alt="${p.kichwa}"><div class="photo-title">${p.kichwa}</div><div class="photo-meta">${p.tarehe} — ${p.maelezo}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-info" onclick="angaliaPichaModal(${p.id})">Angalia</button><button type="button" class="btn btn-sm btn-success" onclick="pakuaPichaTukio(${p.id})">Download</button></div></div>`).join(''):'<p style="font-size:13px;color:#64748b;">Hakuna picha za matukio zilizopakiwa bado.</p>';
+  document.querySelector('#view-jedwali-bajeti tbody').innerHTML=bajetiKanisa.length?bajetiKanisa.map(x=>{const mat=matumizi.filter(m=>m.chanzo.toLowerCase().includes(x.fungu.toLowerCase())).reduce((a,b)=>a+b.kiasi,0);const sal=x.kiasi-mat;const pct=x.kiasi>0?Math.round((mat/x.kiasi)*100):0;return `<tr><td>${x.kipindi}</td><td><b>${x.fungu}</b></td><td>${x.kiasi.toLocaleString()}</td><td>${mat.toLocaleString()}</td><td style="color:${sal<0?'var(--danger)':'var(--success)'};font-weight:bold;">${sal.toLocaleString()}</td><td><b>${pct}%</b></td></tr>`}).join(''):'<tr><td colspan="6">Hakuna taarifa za bajeti kwa sasa.</td></tr>';
+  document.querySelector('#view-jedwali-vipaumbele tbody').innerHTML=vipaumbeleMwaka.length?vipaumbeleMwaka.map(x=>`<tr><td><b>${x.mwaka}</b></td><td>${x.eneo}</td><td>${x.lengo}</td><td><span class="status-tag ${x.hali==='Imekamilika'?'tag-done':'tag-pending'}">${x.hali}</span></td></tr>`).join(''):'<tr><td colspan="4">Hakuna vipaumbele vilivyowekwa kwa mwaka huu bado.</td></tr>';
+}
+
+function funguaAkauntiMshiriki(){
+  onyeshaUkurasaView();
+  const s=document.getElementById('view-simu-input').value.trim();if(!s)return alert("Weka namba ya simu.");
+  lastViewSimu=s;const ns=formatSimu(s),rec=matoleo.filter(r=>r.simu&&formatSimu(r.simu)===ns);
+  const box=document.getElementById('matokeo-akaunti-mshiriki');box.classList.remove('hidden');
+  if(!rec.length){document.getElementById('mshiriki-header').textContent="Hakuna rekodi za matoleo: "+s;document.getElementById('mshiriki-jumla-kuu').textContent="";document.getElementById('mshiriki-feedback-box').textContent="Hakuna feedback ya mchango iliyopatikana kwa namba hii.";document.querySelector('#jedwali-mshiriki-binafsi tbody').innerHTML="";return}
+  let tot=0;
+  document.querySelector('#jedwali-mshiriki-binafsi tbody').innerHTML=rec.map(r=>{tot+=r.jumla;const fb=`Asante ${r.jina} kwa toleo la ${r.tarehe} (${r.jumla.toLocaleString()} TZS)`;return `<tr><td>${r.tarehe}</td><td>${r.zaka.toLocaleString()}</td><td>${(r.field+r.kanisa).toLocaleString()}</td><td>${r.mengine.toLocaleString()}</td><td><b>${r.jumla.toLocaleString()}</b></td><td>${fb}</td></tr>`}).join('');
+  document.getElementById('mshiriki-header').textContent=`Akaunti ya Mshiriki: ${rec[0].jina} (${s})`;
+  document.getElementById('mshiriki-jumla-kuu').textContent=`Jumla ya Matoleo Yako: ${tot.toLocaleString()} TZS`;
+  document.getElementById('mshiriki-feedback-box').innerHTML=`<b>Feedback ya Mchango:</b> Bwana asifiwe ${rec[0].jina}. Jumla ya matoleo yako yaliyosajiliwa ni <b>${tot.toLocaleString()} TZS</b> kupitia rekodi <b>${rec.length}</b>. Mungu akubariki.`;
+}
+function shareTaarifaZanguWA(){
+  if(!lastViewSimu)return;const ns=formatSimu(lastViewSimu),rec=matoleo.filter(r=>r.simu&&formatSimu(r.simu)===ns);if(!rec.length)return;
+  const tot=rec.reduce((a,b)=>a+b.jumla,0);
+  let txt=`*${brandInfo.name} — TAARIFA ZANGU ZA MATOLEO*\nJina: ${rec[0].jina}\nJumla: ${tot.toLocaleString()} TZS\n`;
+  rec.forEach((r,i)=>txt+=`${i+1}. [${r.tarehe}] ${r.jumla.toLocaleString()} TZS\n`);
+  tumaWhatsApp(txt,lastViewSimu);
+}
+
+/* MATANGAZO */
+function chapishaTangazo(){
+  if(currentRole!=="ADMIN"&&currentRole!=="SECRETARY")return alert("Mwenye kutuma matangazo ni Katibu na Admin tu.");
+  const k=document.getElementById('tangazo-kichwa').value.trim(),u=document.getElementById('tangazo-ujumbe').value.trim();
+  if(!k||!u)return alert("Jaza kichwa na ujumbe.");
+  matangazo.unshift({id:Date.now(),tarehe:todayStr,kichwa:k,ujumbe:u});hifadhiKilaKitu();
+  document.getElementById('tangazo-kichwa').value='';document.getElementById('tangazo-ujumbe').value='';
+  onyeshaMatangazo();onyeshaMatangazoAdmin();
+}
+function shareTangazoWA(id){const t=matangazo.find(x=>x.id===id);if(t)tumaWhatsApp(`*${brandInfo.name} — TANGAZO*\n*${t.kichwa}*\n${t.ujumbe}`)}
+function futaTangazo(id){matangazo=matangazo.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaMatangazo();onyeshaMatangazoAdmin()}
+function onyeshaMatangazo(){
+  const b=document.getElementById('matangazo-bar');if(!matangazo.length){b.classList.add('hidden');return}
+  b.classList.remove('hidden');
+  document.getElementById('orodha-matangazo').innerHTML=matangazo.map(t=>`<div class="notif-item"><div><b>[${t.tarehe}] ${t.kichwa}:</b> ${t.ujumbe}</div>${(currentRole==="ADMIN"||currentRole==="SECRETARY")?`<button class="btn-whatsapp" onclick="shareTangazoWA(${t.id})">WA</button>`:''}</div>`).join('');
+}
+function onyeshaMatangazoAdmin(){document.querySelector('#jedwali-matangazo-admin tbody').innerHTML=matangazo.map(t=>`<tr><td>${t.tarehe}</td><td><b>${t.kichwa}</b></td><td>${t.ujumbe}</td><td><button class="btn-whatsapp" onclick="shareTangazoWA(${t.id})">WA</button> <button class="btn btn-sm btn-danger" onclick="futaTangazo(${t.id})">Futa</button></td></tr>`).join('')}
+
+function undaAkauntiMtumiaji(){
+  const j=document.getElementById('acc-jina').value.trim(),u=document.getElementById('acc-username').value.trim(),p=document.getElementById('acc-password').value.trim(),r=document.getElementById('acc-role').value;
+  if(!j||!u||!p)return alert("Jaza sehemu zote.");
+  watumiajiAccess.push({id:Date.now(),jina:j,username:u,password:p,role:r});hifadhiKilaKitu();
+  document.getElementById('acc-jina').value='';document.getElementById('acc-username').value='';document.getElementById('acc-password').value='';onyeshaAkaunti();
+}
+function onyeshaAkaunti(){document.querySelector('#jedwali-akaunti tbody').innerHTML=watumiajiAccess.map(a=>`<tr><td>${a.jina}</td><td>${a.username}</td><td>${a.password}</td><td><b>${a.role==="USER"?"MUHASIBU":a.role}</b></td><td><button class="btn btn-sm btn-danger" onclick="futaAkaunti(${a.id})">Futa</button></td></tr>`).join('')}
+function futaAkaunti(id){watumiajiAccess=watumiajiAccess.filter(x=>x.id!==id);hifadhiKilaKitu();onyeshaAkaunti()}
+function badiliKredenshaliAdmin(){const u=document.getElementById('admin-new-user').value.trim(),p=document.getElementById('admin-new-pass').value.trim();if(!u||!p)return alert("Weka username na password mpya.");adminCreds={username:u,password:p};hifadhiKilaKitu();alert("Admin imesasishwa!")}
+
+function funguaPDFReport(){
+  onyeshaJinaLaMfumo();onyeshaLogoZote();const d=pataDataChujwa();
+  document.getElementById('pdf-tarehe-ripoti').textContent=todayStr;
+  document.getElementById('pdf-kipindi').textContent=(d.k||d.mp)?`Kipindi: ${d.k||'Mwanzo'} - ${d.mp||'Sasa'}`:'Rekodi Zote';
+  document.getElementById('pdf-summary-grid').innerHTML=`<div class="sum-card"><h4>Zaka</h4><p>${d.totZaka.toLocaleString()}</p></div><div class="sum-card"><h4>Field (50%)</h4><p>${d.totField.toLocaleString()}</p></div><div class="sum-card"><h4>Kanisa (50%)</h4><p>${d.totKanisa.toLocaleString()}</p></div><div class="sum-card"><h4>Mengine</h4><p>${d.totMengine.toLocaleString()}</p></div><div class="sum-card"><h4>Matumizi</h4><p>${d.totMatumizi.toLocaleString()}</p></div><div class="sum-card"><h4>Salio</h4><p>${d.salio.toLocaleString()}</p></div>`;
+  document.querySelector('#pdf-jedwali-matoleo tbody').innerHTML=d.mc.map(r=>`<tr><td>${r.tarehe}</td><td>${r.jina}</td><td>${r.ainaMtoaji||'Mtu Mzima'}</td><td>${r.zaka.toLocaleString()}</td><td>${r.field.toLocaleString()}</td><td>${r.kanisa.toLocaleString()}</td><td>${r.mengine.toLocaleString()}</td><td>${r.jumla.toLocaleString()}</td></tr>`).join('');
+  document.querySelector('#pdf-jedwali-matumizi tbody').innerHTML=d.uc.map(m=>`<tr><td>${m.tarehe}</td><td>${m.chanzo}</td><td>${m.maelezo}</td><td>${m.kiasi.toLocaleString()}</td></tr>`).join('');
+  document.getElementById('pdf-report-view').style.display='block';
+}
+function fungaPDFReport(){document.getElementById('pdf-report-view').style.display='none'}
+
+function pakuaCSV(){let csv="Tarehe,Mtoaji,Aina,Simu,Zaka,Field,Kanisa,Mengine,Jumla\n"+matoleo.map(r=>`${r.tarehe},"${r.jina}","${r.ainaMtoaji||'Mtu Mzima'}","${r.simu}",${r.zaka},${r.field},${r.kanisa},${r.mengine},${r.jumla}`).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`Matoleo_${todayStr}.csv`;a.click()}
+function pakuaBackupJSON(){const data={brandInfo,adminCreds,watumiajiAccess,washiriki,matoleo,matumizi,maombiPesa,wajumbeBaraza,matangazo,rasimuMatangazo,wakuuIdaraMajukumu,hudumaZaMaombi,ratibaMatukio,bajetiKanisa,masomoMahubiri,vipaumbeleMwaka,pichaMatukio,mafailiPPT,uhamishoRekodi,haliUshirikaRekodi,vikaoKatibu,sharedKwaBaraza,mipangoKaziBaraza,customLogoData};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=`Backup_${todayStr}.json`;a.click()}
+function pakiaBackupJSON(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const p=JSON.parse(e.target.result);if(p.brandInfo)brandInfo=p.brandInfo;if(p.adminCreds)adminCreds=p.adminCreds;if(p.watumiajiAccess)watumiajiAccess=p.watumiajiAccess;if(p.washiriki)washiriki=p.washiriki;if(p.matoleo)matoleo=p.matoleo;if(p.matumizi)matumizi=p.matumizi;if(p.maombiPesa)maombiPesa=p.maombiPesa;if(p.wajumbeBaraza)wajumbeBaraza=p.wajumbeBaraza;if(p.matangazo)matangazo=p.matangazo;if(p.rasimuMatangazo)rasimuMatangazo=p.rasimuMatangazo;if(p.wakuuIdaraMajukumu)wakuuIdaraMajukumu=p.wakuuIdaraMajukumu;if(p.hudumaZaMaombi)hudumaZaMaombi=p.hudumaZaMaombi;if(p.ratibaMatukio)ratibaMatukio=p.ratibaMatukio;if(p.bajetiKanisa)bajetiKanisa=p.bajetiKanisa;if(p.masomoMahubiri)masomoMahubiri=p.masomoMahubiri;if(p.vipaumbeleMwaka)vipaumbeleMwaka=p.vipaumbeleMwaka;if(p.pichaMatukio)pichaMatukio=p.pichaMatukio;if(p.mafailiPPT)mafailiPPT=p.mafailiPPT;if(p.uhamishoRekodi)uhamishoRekodi=p.uhamishoRekodi;if(p.haliUshirikaRekodi)haliUshirikaRekodi=p.haliUshirikaRekodi;if(p.vikaoKatibu)vikaoKatibu=p.vikaoKatibu;if(p.sharedKwaBaraza)sharedKwaBaraza=p.sharedKwaBaraza;if(p.mipangoKaziBaraza)mipangoKaziBaraza=p.mipangoKaziBaraza;hifadhiKilaKitu();onyeshaJinaLaMfumo();alert("Backup imerudishwa!")}catch(x){alert("Faili si sahihi.")}};r.readAsText(f)}
+
+['tarehe-toleo','tarehe-matumizi','tarehe-ombi','jukuu-tarehe','maombi-tarehe','ratiba-tarehe','somo-tarehe','ppt-tarehe','picha-tarehe','kat-hali-tarehe','kat-kikao-tarehe','baraza-ombi-tarehe'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=todayStr});
+const km=document.getElementById('kipaumbele-mwaka');if(km)km.value=currentYear;
+sasishaDatalist();onyeshaJinaLaMfumo();onyeshaLogoZote();
+</script>
+</body>
+</html>
