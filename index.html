@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b5c7a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kalovya SDA">
+<link id="pwa-manifest-link" rel="manifest" href="">
+<title id="page-title-tag">KALOVYA SDA CHURCH SYSTEM</title>
+<style>
+:root{--primary:#0b5c7a;--secondary:#154360;--dark:#1f2933;--danger:#c9184a;--warning:#d97706;--info:#0077b6;--success:#1b4332}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#eef3f6;margin:0;color:var(--dark)}
+#login-screen{min-height:100vh;display:flex;flex-direction:column}
+.login-topbar{background:linear-gradient(135deg,var(--secondary),var(--primary));color:#fff;padding:18px 24px;border-bottom:3px solid #083b4f}
+.login-topbar h1{margin:0;font-size:21px}
+.login-topbar p{margin:4px 0 0;font-size:13px;opacity:.92}
+.login-main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.login-panel{background:#fff;width:100%;max-width:450px;border:1px solid #cbd5e1;border-radius:6px;padding:22px}
+.login-brand{text-align:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #e2e8f0}
+.login-brand h2{margin:8px 0 4px;color:var(--primary);font-size:19px}
+.login-error{margin-top:10px;padding:9px;background:#ffe5ec;border-left:4px solid var(--danger);color:#9b111e;font-size:13px;display:none}
+.login-hint{margin-top:14px;padding:10px;background:#f8fafc;border-left:4px solid var(--primary);font-size:12px;color:#334155}
+#app-shell{display:none}
+header{background:linear-gradient(135deg,var(--secondary),var(--primary));color:#fff;padding:15px 20px;border-bottom:3px solid #083b4f}
+.header-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;max-width:1260px;margin:0 auto}
+.brand-box{display:flex;align-items:center;gap:12px}
+.custom-logo-img{width:54px;height:54px;object-fit:contain;border-radius:4px;background:#fff;padding:2px;border:1px solid #cbd5e1}
+.login-logo-img{width:70px;height:70px;object-fit:contain;border-radius:4px;background:#f8fafc;padding:3px;border:1px solid #cbd5e1}
+header h1{margin:0;font-size:20px}
+header p{margin:3px 0 0;font-size:12px;opacity:.92}
+.status-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.badge{padding:5px 10px;border-radius:4px;font-weight:bold;font-size:11px}
+.online-badge{background:#d8f3dc;color:#1b4332}
+.role-badge{background:#fff3cd;color:#7c4a03}
+.notif-banner{max-width:1260px;margin:10px auto 0;background:#fff8e7;border-left:4px solid var(--warning);padding:10px 14px;border-radius:4px;color:#1f2933}
+.notif-banner h4{margin:0 0 6px;color:#92400e;font-size:13px}
+.notif-item{font-size:12px;margin-bottom:5px;padding-bottom:5px;border-bottom:1px dashed #f3d59b;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.notif-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.nav-tabs{display:flex;background:#fff;border-bottom:2px solid #cbd5e1;overflow-x:auto;white-space:nowrap}
+.nav-tabs button{background:none;border:none;padding:13px 14px;font-size:13px;font-weight:bold;color:var(--dark);cursor:pointer;flex-shrink:0}
+.nav-tabs button:hover{background:#f1f5f9}
+.nav-tabs button.active{color:var(--primary);border-bottom:3px solid var(--primary);background:#eef6fa}
+.container{max-width:1260px;margin:16px auto 32px;background:#fff;padding:18px;border:1px solid #cbd5e1;border-radius:6px}
+.bank-dashboard-box{background:linear-gradient(135deg,#f0f9ff,#ecfdf5);border:1px solid #bae6fd;border-left:5px solid var(--primary);border-radius:6px;padding:14px 16px;margin-bottom:18px}
+.bank-dashboard-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.bank-dashboard-head h3{margin:0;color:var(--secondary);font-size:15px}
+.gateway-pill{background:#0b5c7a;color:#fff;font-size:11px;font-weight:bold;padding:4px 9px;border-radius:999px}
+.bank-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.bank-card{background:#fff;border:1px solid #cbd5e1;border-radius:5px;padding:12px;display:flex;flex-direction:column;gap:5px}
+.bank-card .bank-label{font-size:11px;font-weight:bold;color:#475569;text-transform:uppercase}
+.bank-card .bank-acc{font-size:16px;font-weight:bold;color:var(--primary);letter-spacing:.4px}
+.bank-card .bank-name{font-size:13px;font-weight:bold;color:var(--dark)}
+.bank-card .bank-note{font-size:11px;color:#64748b}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.card-box{background:#f8fafc;border:1px solid #cbd5e1;padding:14px;border-radius:5px;margin-bottom:15px}
+.card-box h3{margin-top:0;color:var(--primary);font-size:15px;border-bottom:1px solid #cbd5e1;padding-bottom:6px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.form-group{margin-bottom:12px}
+label{display:block;font-weight:bold;margin-bottom:4px;font-size:13px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #94a3b8;border-radius:4px;font-size:14px;font-family:inherit;background:#fff}
+.item-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:10px}
+.item-row label{flex:1;margin:0;font-weight:normal;font-size:13px}
+.item-row input[type="number"]{width:130px}
+.btn{background:var(--primary);color:#fff;border:none;padding:9px 15px;font-size:13px;border-radius:4px;cursor:pointer;font-weight:bold}
+.btn:hover{background:var(--secondary)}
+.btn-sm{padding:5px 9px;font-size:12px}
+.btn-danger{background:var(--danger)}
+.btn-warning{background:var(--warning)}
+.btn-info{background:var(--info)}
+.btn-success,.btn-pdf{background:var(--success)}
+.btn-whatsapp{background:#25D366;color:#fff;padding:5px 9px;font-size:12px;border-radius:4px;text-decoration:none;display:inline-block;font-weight:bold;border:none;cursor:pointer;margin-bottom:2px}
+.calc-preview{background:#e9f5db;padding:11px;border-radius:4px;margin-top:10px;font-size:13px;border-left:4px solid var(--primary)}
+.summary-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:15px}
+.sum-card{background:#f1f8f5;border-left:4px solid var(--secondary);padding:10px;border-radius:4px}
+.sum-card h4{margin:0 0 4px;font-size:11px;color:#475569}
+.sum-card p{margin:0;font-size:14px;font-weight:bold;color:var(--primary)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px;background:#fff}
+th,td{border:1px solid #cbd5e1;padding:7px;text-align:left;vertical-align:top}
+th{background:var(--primary);color:#fff}
+tr:nth-child(even){background:#f8fafc}
+.hidden{display:none!important}
+.status-tag{display:inline-block;padding:3px 7px;border-radius:4px;font-size:11px;font-weight:bold}
+.tag-pending{background:#fef3c7;color:#92400e}
+.tag-done{background:#d8f3dc;color:#1b4332}
+.tag-child{background:#e0f2fe;color:#0369a1}
+.tag-adult{background:#f1f5f9;color:#334155}
+.feedback-box{background:#ecfdf5;border-left:4px solid var(--success);padding:10px 12px;border-radius:4px;margin-top:10px;font-size:13px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
+.photo-card{background:#fff;border:1px solid #cbd5e1;border-radius:5px;padding:8px;display:flex;flex-direction:column;justify-content:space-between}
+.photo-card img{width:100%;height:145px;object-fit:cover;border-radius:4px;background:#f1f5f9}
+.photo-title{font-weight:bold;font-size:13px;margin:7px 0 3px;color:var(--dark)}
+.photo-meta{font-size:11px;color:#64748b;margin-bottom:8px}
+.progress-wrap{background:#e2e8f0;border-radius:999px;height:10px;overflow:hidden;min-width:90px;margin-top:4px}
+.progress-fill{background:var(--success);height:100%}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.65);display:flex;align-items:center;justify-content:center;z-index:1000;padding:15px}
+.modal-box{background:#fff;max-width:440px;width:100%;border-radius:6px;border:1px solid #cbd5e1;padding:18px}
+.img-modal-box{background:#fff;max-width:720px;width:100%;border-radius:6px;border:1px solid #cbd5e1;padding:16px}
+.img-modal-box img{width:100%;max-height:70vh;object-fit:contain;border-radius:4px;background:#0f172a}
+#pdf-report-view{display:none;background:#fff;color:#111827;padding:20px;max-width:1050px;margin:0 auto}
+.pdf-header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--primary);padding-bottom:12px;margin-bottom:16px;gap:15px}
+@media print{
+body *{visibility:hidden}
+#pdf-report-view,#pdf-report-view *{visibility:visible}
+#pdf-report-view{display:block!important;position:absolute;left:0;top:0;width:100%}
+.no-print{display:none!important}
+}
+@media(max-width:850px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="login-screen">
+  <div class="login-topbar">
+    <h1 class="system-name-heading">KALOVYA SDA CHURCH SYSTEM</h1>
+    <p class="system-subtitle-text">Mfumo wa kanisa mahalia kwa ajili ya kurahisisha utendaji kazi wa shughuli za kanisa</p>
+  </div>
+  <div class="login-main">
+    <div class="login-panel">
+      <div class="login-brand">
+        <img id="login-logo-img" class="login-logo-img hidden" alt="Logo">
+        <h2>INGIA KWENYE MFUMO</h2>
+        <p style="font-size:13px;color:#475569;margin:0;">Weka taarifa zako kuendelea</p>
+      </div>
+      <div class="form-group">
+        <label>Username au Namba ya Simu (kwa VIEW):</label>
+        <input type="text" id="login-username" placeholder="Mfano: admin" onkeydown="if(event.key==='Enter')fanyaLogin()">
+      </div>
+      <div class="form-group">
+        <label>Password (au namba yako ya simu kama VIEW):</label>
+        <input type="password" id="login-password" placeholder="Weka password" onkeydown="if(event.key==='Enter')fanyaLogin()">
+      </div>
+      <button type="button" class="btn" style="width:100%;padding:11px;" onclick="fanyaLogin()">INGIA SASA</button>
+      <button type="button" id="pwa-install-btn" class="btn btn-success hidden" style="width:100%;margin-top:8px;" onclick="sakinishaPWA()">Sakinisha kama App</button>
+      <div id="login-error-box" class="login-error"></div>
+      <div class="login-hint">
+        <b>ADMIN:</b> Ingia kwa username na password ya Admin uliyoweka.<br>
+        <b>SECRETARY / BOARD / MUHASIBU:</b> Ingia kwa username na password aliyokupa Admin.<br>
+        <b>VIEW (Mshiriki):</b> Weka namba ya simu iliyosajiliwa kwenye sehemu zote mbili.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="app-shell">
+  <header class="no-print">
+    <div class="header-top">
+      <div class="brand-box">
+        <img id="header-logo-img" class="custom-logo-img hidden" alt="Logo">
+        <div>
+          <h1 class="system-name-heading">KALOVYA SDA CHURCH SYSTEM</h1>
+          <p class="system-subtitle-text">Mfumo wa kanisa mahalia kwa ajili ya kurahisisha utendaji kazi wa shughuli za kanisa</p>
+        </div>
+      </div>
+      <div class="status-bar">
+        <span class="badge online-badge">ONLINE / APP</span>
+        <span id="current-user-badge" class="badge role-badge">USER: -</span>
+        <button type="button" class="btn btn-sm btn-danger" onclick="tokaKwenyeMfumo()">Toka</button>
+      </div>
+    </div>
+    <div id="matangazo-bar" class="notif-banner hidden">
+      <h4>MATANGAZO YA KANISA (KATIBU &amp; ADMIN)</h4>
+      <div id="orodha-matangazo"></div>
+    </div>
+  </header>
+
+  <div class="nav-tabs no-print" id="main-nav">
+    <button type="button" data-tab="ingiza-matoleo" onclick="openTab('ingiza-matoleo',this)">1. Ingiza Matoleo</button>
+    <button type="button" data-tab="matumizi-baraza" onclick="openTab('matumizi-baraza',this)">2. Matumizi &amp; Baraza</button>
+    <button type="button" data-tab="ripoti" onclick="openTab('ripoti',this)">3. Taarifa &amp; Chuja</button>
+    <button type="button" data-tab="washiriki" onclick="openTab('washiriki',this)">4. Washiriki</button>
+    <button type="button" data-tab="huduma-kanisa" onclick="openTab('huduma-kanisa',this)">5. Idara, Maombi, Ratiba &amp; Bajeti</button>
+    <button type="button" data-tab="katibu-panel" onclick="openTab('katibu-panel',this)">6. Katibu wa Kanisa</button>
+    <button type="button" data-tab="baraza-panel" onclick="openTab('baraza-panel',this)">7. Wajumbe wa Baraza</button>
+    <button type="button" data-tab="akaunti-mshiriki" onclick="openTab('akaunti-mshiriki',this)">8. Akaunti Yangu (VIEW)</button>
+    <button type="button" data-tab="admin-panel" class="admin-only hidden" onclick="openTab('admin-panel',this)">9. Admin &amp; Access</button>
+  </div>
+
+  <div class="container no-print">
+
+    <!-- DASHIBODI YA AKAUNTI & PAYMENT GATEWAY -->
+    <div class="bank-dashboard-box">
+      <div class="bank-dashboard-head">
+        <h3>AKAUNTI ZA KANISA &amp; PAYMENT GATEWAY (NMB BANK)</h3>
+        <span class="gateway-pill">NMB Gateway • Lipa Namba / Mobile Banking / USSD</span>
+      </div>
+      <div class="bank-cards">
+        <div class="bank-card">
+          <span class="bank-label">Akaunti ya Kanisa (NMB)</span>
+          <span class="bank-acc">62710006937</span>
+          <span class="bank-name">KALOVYA SDA CHURCH</span>
+          <span class="bank-note">Kwa matoleo ya kanisa, bajeti, na malipo ya ndani.</span>
+          <div><button type="button" class="btn btn-sm btn-info" onclick="nakiliAkaunti('62710006937','KALOVYA SDA CHURCH')">Nakili Namba</button></div>
+        </div>
+        <div class="bank-card">
+          <span class="bank-label">Akaunti ya Field (NMB)</span>
+          <span class="bank-acc">62110031072</span>
+          <span class="bank-name">LAKE TANGANYIKA FIELD</span>
+          <span class="bank-note">Kwa zaka na mgao wa Field (50%).</span>
+          <div><button type="button" class="btn btn-sm btn-info" onclick="nakiliAkaunti('62110031072','LAKE TANGANYIKA FIELD')">Nakili Namba</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1 -->
+    <div id="ingiza-matoleo" class="tab-content">
+      <h2>Sajili Matoleo ya Sabato</h2>
+      <div class="card-box">
+        <h3>Taarifa za Mtoaji</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="tarehe-toleo"></div>
+          <div class="form-group"><label>Jina Kamili:</label><input type="text" id="jina-mtoaji" list="orodha-majina" placeholder="Andika jina..." oninput="jazaNambaSimu()"><datalist id="orodha-majina"></datalist></div>
+          <div class="form-group">
+            <label>Aina ya Mtoaji:</label>
+            <select id="aina-mtoaji">
+              <option value="Mtu Mzima">Mtu Mzima</option>
+              <option value="Mtoto">Mtoto</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Namba ya Simu:</label><input type="tel" id="simu-mtoaji" placeholder="07XXXXXXXX"></div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>A. Zaka na Sadaka</h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Aina ya Toleo:</label>
+            <select id="aina-zaka-sadaka" onchange="kokotoaMgawanyo()">
+              <option value="none">-- Hakuna --</option>
+              <option value="zaka_na_sadaka">1. Zaka na Sadaka (50% Zaka | 50% Sadaka -> 50% Field, 50% Kanisa)</option>
+              <option value="zaka_tu">2. Zaka Tu (100% Zaka)</option>
+              <option value="sadaka_tu">3. Sadaka Tu (50% Field | 50% Kanisa)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Kiasi (TZS):</label><input type="number" id="kiasi-zaka-sadaka" placeholder="0" oninput="kokotoaMgawanyo()"></div>
+        </div>
+        <div id="matokeo-mgawanyo" class="calc-preview" style="display:none;"></div>
+      </div>
+
+      <div class="card-box">
+        <h3>B. Matoleo Mengine</h3>
+        <div class="grid-2">
+          <div>
+            <div class="item-row"><label>1. Bajeti ya Kanisa</label><input type="number" class="matoleo-mengine" data-jina="Bajeti ya Kanisa" placeholder="0"></div>
+            <div class="item-row"><label>2. Shukurani</label><input type="number" class="matoleo-mengine" data-jina="Shukurani" placeholder="0"></div>
+            <div class="item-row"><label>3. Vijana</label><input type="number" class="matoleo-mengine" data-jina="Vijana" placeholder="0"></div>
+            <div class="item-row"><label>4. Wanawake</label><input type="number" class="matoleo-mengine" data-jina="Wanawake" placeholder="0"></div>
+            <div class="item-row"><label>5. AMO</label><input type="number" class="matoleo-mengine" data-jina="AMO" placeholder="0"></div>
+          </div>
+          <div>
+            <div class="item-row"><label>6. Doricasi</label><input type="number" class="matoleo-mengine" data-jina="Doricasi" placeholder="0"></div>
+            <div class="item-row"><label>7. Huduma</label><input type="number" class="matoleo-mengine" data-jina="Huduma" placeholder="0"></div>
+            <div class="item-row"><label>8. Watoto</label><input type="number" class="matoleo-mengine" data-jina="Watoto" placeholder="0"></div>
+            <div class="item-row"><label>9. Kwaya</label><input type="number" class="matoleo-mengine" data-jina="Kwaya" placeholder="0"></div>
+            <div class="item-row"><input type="text" id="other-matoleo-jina" placeholder="10. Other..." style="flex:1;"><input type="number" id="other-matoleo-kiasi" placeholder="0" style="width:130px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>C. Shule ya Sabato</h3>
+        <div class="grid-2">
+          <div>
+            <div class="item-row"><label>1. Bobea</label><input type="number" class="shule-sabato" data-jina="SS - Bobea" placeholder="0"></div>
+            <div class="item-row"><label>2. Wakongwe</label><input type="number" class="shule-sabato" data-jina="SS - Wakongwe" placeholder="0"></div>
+            <div class="item-row"><label>3. Awali</label><input type="number" class="shule-sabato" data-jina="SS - Awali" placeholder="0"></div>
+          </div>
+          <div>
+            <div class="item-row"><label>4. Msingi</label><input type="number" class="shule-sabato" data-jina="SS - Msingi" placeholder="0"></div>
+            <div class="item-row"><label>5. Imani Hai</label><input type="number" class="shule-sabato" data-jina="SS - Imani Hai" placeholder="0"></div>
+            <div class="item-row"><input type="text" id="other-ss-jina" placeholder="6. Other SS..." style="flex:1;"><input type="number" id="other-ss-kiasi" placeholder="0" style="width:130px;"></div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn" onclick="hifadhiToleo()">HIFADHI MATOLEO</button>
+    </div>
+
+    <!-- TAB 2 -->
+    <div id="matumizi-baraza" class="tab-content">
+      <h2>Matumizi, Maombi ya Pesa &amp; Baraza</h2>
+      <div class="grid-2">
+        <div class="card-box">
+          <h3>1. Omba Pesa</h3>
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="tarehe-ombi"></div>
+          <div class="form-group"><label>Mwombaji / Idara / Role:</label><input type="text" id="mwombaji-jina" placeholder="Mfano: Vijana / Muhasibu"></div>
+          <div class="form-group"><label>Kiasi (TZS):</label><input type="number" id="kiasi-ombi" placeholder="0"></div>
+          <div class="form-group"><label>Sababu:</label><input type="text" id="sababu-ombi" placeholder="Maelezo ya ombi"></div>
+          <button type="button" class="btn btn-info" onclick="tumaOmbiPesa()">WASILISHA OMBI</button>
+        </div>
+
+        <div class="card-box">
+          <h3>2. Rekodi Matumizi</h3>
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="tarehe-matumizi"></div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Chanzo / Idara:</label>
+              <select id="chanzo-matumizi">
+                <option value="Sadaka Kanisani (50%)">Sadaka Kanisani (50%)</option>
+                <option value="Bajeti ya Kanisa">Bajeti ya Kanisa</option>
+                <option value="Vijana">Vijana</option>
+                <option value="Wanawake">Wanawake</option>
+                <option value="AMO">AMO</option>
+                <option value="Doricasi">Doricasi</option>
+                <option value="Huduma">Huduma</option>
+                <option value="Kwaya">Kwaya</option>
+                <option value="Shule ya Sabato">Shule ya Sabato</option>
+                <option value="Mengineyo">Mengineyo</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Kiasi (TZS):</label><input type="number" id="kiasi-matumizi" placeholder="0"></div>
+          </div>
+          <div class="form-group"><label>Maelezo:</label><input type="text" id="maelezo-matumizi" placeholder="Maelezo ya matumizi"></div>
+          <button type="button" class="btn" onclick="hifadhiMatumizi()">HIFADHI MATUMIZI</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>Maombi ya Pesa</h3>
+        <div style="overflow-x:auto;"><table id="jedwali-maombi"><thead><tr><th>Tarehe</th><th>Mwombaji</th><th>Sababu</th><th>Kiasi</th><th>Hali &amp; Malipo</th><th>Hatua</th><th class="admin-only hidden">Futa</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>Matumizi Yaliyorekodiwa</h3>
+        <div style="overflow-x:auto;"><table id="jedwali-matumizi"><thead><tr><th>Tarehe</th><th>Chanzo</th><th>Maelezo</th><th>Kiasi</th><th>Taarifu Baraza</th><th class="admin-only hidden">Futa</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>3. Sajili Wajumbe wa Baraza &amp; PIN</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Jina:</label><input type="text" id="mjumbe-jina"></div>
+          <div class="form-group"><label>Nafasi:</label><input type="text" id="mjumbe-nafasi"></div>
+          <div class="form-group"><label>Simu:</label><input type="tel" id="mjumbe-simu"></div>
+          <div class="form-group"><label>PIN (Siri):</label><input type="password" id="mjumbe-pin"></div>
+        </div>
+        <button type="button" class="btn" onclick="sajiliMjumbeBaraza()">SAJILI MJUMBE</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-baraza"><thead><tr><th>Jina</th><th>Nafasi</th><th>Simu</th><th>PIN</th><th>Michango</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- TAB 3 -->
+    <div id="ripoti" class="tab-content">
+      <h2>Taarifa za Fedha &amp; Kushare Orodha</h2>
+      <div class="card-box">
+        <div class="grid-3">
+          <div class="form-group"><label>Kuanzia Tarehe:</label><input type="date" id="filter-kuanzia" onchange="onyeshaRipoti()"></div>
+          <div class="form-group"><label>Mpaka Tarehe:</label><input type="date" id="filter-mpaka" onchange="onyeshaRipoti()"></div>
+          <div class="form-group"><label>Aina ya Mtoaji:</label>
+            <select id="filter-aina-mtoaji" onchange="onyeshaRipoti()">
+              <option value="all">Wote (Watu Wazima &amp; Watoto)</option>
+              <option value="Mtu Mzima">Mtu Mzima</option>
+              <option value="Mtoto">Mtoto</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" style="background:#475569;" onclick="futaFilter()">Onyesha Zote</button>
+          <button type="button" class="btn btn-pdf" onclick="funguaPDFReport()">Print / Pakua PDF</button>
+          <button type="button" class="btn btn-info" onclick="pakuaCSV()">Pakua CSV</button>
+          <button type="button" class="btn-whatsapp" onclick="shareRipotiWhatsApp()">Share Orodha (WhatsApp)</button>
+        </div>
+      </div>
+
+      <div class="summary-cards">
+        <div class="sum-card"><h4>Jumla ya Zaka</h4><p id="sum-zaka">0 TZS</p></div>
+        <div class="sum-card"><h4>Sadaka Field (50%)</h4><p id="sum-field">0 TZS</p></div>
+        <div class="sum-card"><h4>Sadaka Kanisani (50%)</h4><p id="sum-kanisa">0 TZS</p></div>
+        <div class="sum-card"><h4>Mengine &amp; SS</h4><p id="sum-mengine">0 TZS</p></div>
+        <div class="sum-card" style="border-left-color:var(--danger);"><h4>Jumla ya Matumizi</h4><p id="sum-matumizi" style="color:var(--danger);">0 TZS</p></div>
+        <div class="sum-card" style="background:#d8f3dc;"><h4>Salio Halisi</h4><p id="sum-salio">0 TZS</p></div>
+      </div>
+
+      <div style="overflow-x:auto;"><table id="jedwali-ripoti"><thead><tr><th>Tarehe</th><th>Mtoaji</th><th>Aina</th><th>Zaka</th><th>Field</th><th>Kanisa</th><th>Mengine</th><th>Jumla</th><th>Feedback</th><th class="admin-only hidden">Futa</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <!-- TAB 4 -->
+    <div id="washiriki" class="tab-content">
+      <h2>Washiriki Waliosajiliwa</h2>
+      <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-whatsapp" onclick="shareWashirikiWhatsApp()">Share Orodha (WhatsApp)</button>
+        <button type="button" class="btn btn-pdf btn-sm" onclick="window.print()">Print Orodha</button>
+      </div>
+      <div style="overflow-x:auto;"><table id="jedwali-washiriki"><thead><tr><th>Jina</th><th>Aina</th><th>Simu</th><th>Jumla Michango</th><th class="admin-only hidden">Futa</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <!-- TAB 5 -->
+    <div id="huduma-kanisa" class="tab-content">
+      <h2>Wakuu wa Idara, Maombi, Ratiba, Bajeti, Masomo/PPT, Picha &amp; Vipaumbele</h2>
+
+      <div class="card-box">
+        <h3>1. Wakuu wa Idara — Majukumu &amp; Kuwasilisha Tangazo kwa Katibu</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Idara:</label><input type="text" id="idara-jina" placeholder="Mfano: Vijana"></div>
+          <div class="form-group"><label>Mkuu wa Idara:</label><input type="text" id="mkuu-idara-jina" placeholder="Jina kamili"></div>
+          <div class="form-group"><label>Simu (WhatsApp):</label><input type="tel" id="mkuu-idara-simu" placeholder="07XXXXXXXX"></div>
+          <div class="form-group"><label>Tarehe ya Mwisho:</label><input type="date" id="jukuu-tarehe"></div>
+        </div>
+        <div class="form-group"><label>Jukumu / Taarifa za Kuingiza:</label><input type="text" id="jukuu-maelezo" placeholder="Andika jukumu au taarifa anayotakiwa kuingiza"></div>
+        <button type="button" class="btn" onclick="hifadhiMkuuNaJukumu()">HIFADHI MKUU WA IDARA</button>
+
+        <hr style="margin:14px 0;border:none;border-top:1px solid #cbd5e1;">
+        <h4 style="margin:0 0 8px;color:var(--secondary);">Wasilisha Rasimu ya Tangazo kwa Katibu wa Kanisa</h4>
+        <div class="grid-3">
+          <div class="form-group"><label>Idara / Mwasilishaji:</label><input type="text" id="rasimu-tangazo-idara" placeholder="Mfano: Idara ya Vijana"></div>
+          <div class="form-group"><label>Kichwa cha Tangazo:</label><input type="text" id="rasimu-tangazo-kichwa" placeholder="Kichwa cha tangazo"></div>
+          <div class="form-group"><label>Ujumbe wa Tangazo:</label><input type="text" id="rasimu-tangazo-ujumbe" placeholder="Andika ujumbe wa tangazo"></div>
+        </div>
+        <button type="button" class="btn btn-info" onclick="wasilishaTangazoKwaKatibu()">WASILISHA TANGAZO KWA KATIBU</button>
+
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-idara-majukumu"><thead><tr><th>Idara</th><th>Mkuu</th><th>Jukumu / Taarifa</th><th>Mwisho</th><th>Hali</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>2. Huduma ya Maombi</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="maombi-tarehe"></div>
+          <div class="form-group"><label>Mwombaji:</label><input type="text" id="maombi-mwombaji" placeholder="Jina au Idara"></div>
+          <div class="form-group"><label>Aina:</label>
+            <select id="maombi-aina">
+              <option value="Ombi la Maombi">Ombi la Maombi</option>
+              <option value="Shukrani">Shukrani</option>
+              <option value="Ugonjwa / Uponyaji">Ugonjwa / Uponyaji</option>
+              <option value="Familia / Masomo">Familia / Masomo</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Maelezo ya Ombi:</label><textarea id="maombi-maelezo" rows="2"></textarea></div>
+        <button type="button" class="btn btn-info" onclick="hifadhiOmbiLaMaombi()">WASILISHA OMBI</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-huduma-maombi"><thead><tr><th>Tarehe</th><th>Mwombaji</th><th>Aina</th><th>Maelezo</th><th>Hali</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>3. Ratiba na Matukio ya Kanisa</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="ratiba-tarehe"></div>
+          <div class="form-group"><label>Muda:</label><input type="time" id="ratiba-muda"></div>
+          <div class="form-group"><label>Ratiba / Tukio:</label><input type="text" id="ratiba-kichwa" placeholder="Mfano: Kesha / Semina"></div>
+          <div class="form-group"><label>Mahali:</label><input type="text" id="ratiba-mahali" placeholder="Kanisani"></div>
+        </div>
+        <div class="form-group"><label>Maelezo:</label><input type="text" id="ratiba-maelezo"></div>
+        <button type="button" class="btn" onclick="hifadhiRatibaTukio()">HIFADHI RATIBA / TUKIO</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-ratiba"><thead><tr><th>Tarehe &amp; Muda</th><th>Tukio</th><th>Mahali</th><th>Maelezo</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>4. Bajeti ya Kanisa</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>Kipindi / Mwaka:</label><input type="text" id="bajeti-kipindi" placeholder="2026"></div>
+          <div class="form-group"><label>Fungu / Idara:</label><input type="text" id="bajeti-fungu" placeholder="Mfano: Bajeti ya Kanisa / Vijana"></div>
+          <div class="form-group"><label>Kiasi cha Bajeti (TZS):</label><input type="number" id="bajeti-kiasi" placeholder="0"></div>
+        </div>
+        <button type="button" class="btn btn-success" onclick="hifadhiBajetiKanisa()">HIFADHI BAJETI</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-bajeti"><thead><tr><th>Kipindi</th><th>Fungu</th><th>Bajeti</th><th>Matumizi</th><th>Salio</th><th>Utekelezaji (%)</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>5. Masomo na Mahubiri (Maandishi)</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="somo-tarehe"></div>
+          <div class="form-group"><label>Aina:</label><select id="somo-aina"><option value="Somo la Shule ya Sabato">Somo la Shule ya Sabato</option><option value="Mahubiri">Mahubiri</option><option value="Somo la Jioni">Somo la Jioni</option></select></div>
+          <div class="form-group"><label>Mhubiri / Mwalimu:</label><input type="text" id="somo-mhubiri" placeholder="Jina"></div>
+        </div>
+        <div class="form-group"><label>Kichwa cha Somo / Mahubiri:</label><input type="text" id="somo-kichwa" placeholder="Kichwa cha somo"></div>
+        <div class="form-group"><label>Muhtasari / Fungu la Biblia / Ujumbe:</label><textarea id="somo-muhtasari" rows="2" placeholder="Andika muhtasari au vifungu vya kusoma..."></textarea></div>
+        <button type="button" class="btn" onclick="hifadhiSomoMahubiri()">HIFADHI SOMO / MAHUBIRI</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-masomo-admin"><thead><tr><th>Tarehe</th><th>Aina</th><th>Kichwa</th><th>Mhubiri</th><th>Muhtasari</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>6. Pakia PPT / Faili la Masomo (Kwa VIEW Kudownload)</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="ppt-tarehe"></div>
+          <div class="form-group"><label>Kichwa cha PPT / Somo:</label><input type="text" id="ppt-kichwa" placeholder="Mfano: Somo la 12 - Ukombozi"></div>
+          <div class="form-group"><label>Mwalimu / Mhubiri:</label><input type="text" id="ppt-mwalimu" placeholder="Jina"></div>
+        </div>
+        <div class="form-group"><label>Chagua Faili (.ppt, .pptx, .pdf, .doc, .docx):</label><input type="file" id="ppt-file" accept=".ppt,.pptx,.pdf,.doc,.docx"></div>
+        <button type="button" class="btn btn-info" onclick="pakiaFailiPPT()">PAKIA PPT / FAILI</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-ppt-admin"><thead><tr><th>Tarehe</th><th>Kichwa</th><th>Mwalimu</th><th>Faili</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>7. Pakia Picha za Matukio (Kwa VIEW Kuona &amp; Kudownload)</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>Tarehe ya Tukio:</label><input type="date" id="picha-tarehe"></div>
+          <div class="form-group"><label>Kichwa cha Tukio:</label><input type="text" id="picha-kichwa" placeholder="Mfano: Batizo / Semina ya Vijana"></div>
+          <div class="form-group"><label>Chagua Picha:</label><input type="file" id="picha-file" accept="image/*"></div>
+        </div>
+        <div class="form-group"><label>Maelezo Mafupi ya Picha:</label><input type="text" id="picha-maelezo" placeholder="Maelezo ya tukio"></div>
+        <button type="button" class="btn btn-success" onclick="pakiaPichaTukio()">PAKIA PICHA YA TUKIO</button>
+        <div id="admin-picha-gallery" class="gallery-grid"></div>
+      </div>
+
+      <div class="card-box">
+        <h3>8. Vipaumbele vya Kanisa Mwaka Husika</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>Mwaka Husika:</label><input type="text" id="kipaumbele-mwaka" placeholder="2026"></div>
+          <div class="form-group"><label>Eneo / Idara:</label><input type="text" id="kipaumbele-eneo" placeholder="Mfano: Uinjilisti / Ujenzi"></div>
+          <div class="form-group"><label>Hali:</label><select id="kipaumbele-hali"><option value="Inaendelea">Inaendelea</option><option value="Imekamilika">Imekamilika</option></select></div>
+        </div>
+        <div class="form-group"><label>Kipaumbele / Lengo:</label><input type="text" id="kipaumbele-lengo" placeholder="Andika kipaumbele cha mwaka husika"></div>
+        <button type="button" class="btn btn-success" onclick="hifadhiKipaumbele()">HIFADHI KIPAUMBELE</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-vipaumbele-admin"><thead><tr><th>Mwaka</th><th>Eneo</th><th>Kipaumbele</th><th>Hali</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- TAB 6: KATIBU WA KANISA (SECRETARY) -->
+    <div id="katibu-panel" class="tab-content">
+      <h2>Eneo la Katibu wa Kanisa</h2>
+      <div class="summary-cards" id="katibu-summary-cards"></div>
+
+      <div class="card-box">
+        <h3>0. Chapisha Tangazo la Kanisa &amp; Kagua Matangazo Yaliyowasilishwa na Wakuu wa Idara</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>Kichwa cha Tangazo:</label><input type="text" id="kat-tangazo-kichwa" placeholder="Kichwa cha tangazo"></div>
+          <div class="form-group"><label>Ujumbe wa Tangazo:</label><input type="text" id="kat-tangazo-ujumbe" placeholder="Andika ujumbe wa tangazo"></div>
+        </div>
+        <button type="button" class="btn btn-success" onclick="chapishaTangazoKatibu()">CHAPISHA TANGAZO</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-rasimu-matangazo"><thead><tr><th>Tarehe</th><th>Idara / Mwasilishaji</th><th>Kichwa</th><th>Ujumbe</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>1. Sajili Mshiriki &amp; Tuma / Rekodi Ombi la Uhamisho</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Jina Kamili:</label><input type="text" id="kat-ms-jina" placeholder="Jina la mshiriki"></div>
+          <div class="form-group"><label>Namba ya Simu:</label><input type="tel" id="kat-ms-simu" placeholder="07XXXXXXXX"></div>
+          <div class="form-group"><label>Aina ya Usajili / Uhamisho:</label>
+            <select id="kat-ms-aina">
+              <option value="Usajili Mpya">Usajili Mpya</option>
+              <option value="Ombi la Uhamisho (Anaingia)">Ombi la Uhamisho (Anaingia)</option>
+              <option value="Ombi la Uhamisho (Anatoka)">Ombi la Uhamisho (Anatoka)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Kanisa / Mahali:</label><input type="text" id="kat-ms-kanisa" placeholder="Mfano: Kanisa la Mlele"></div>
+        </div>
+        <button type="button" class="btn" onclick="hifadhiMshirikiAuUhamisho()">HIFADHI / TUMA OMBI</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-uhamisho-katibu"><thead><tr><th>Tarehe</th><th>Jina</th><th>Simu</th><th>Aina</th><th>Kanisa</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>2. Rekodi Hali ya Ushirika</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="kat-hali-tarehe"></div>
+          <div class="form-group"><label>Jina la Mshiriki / Mhusika:</label><input type="text" id="kat-hali-jina" placeholder="Jina kamili"></div>
+          <div class="form-group"><label>Kundi / Hali ya Ushirika:</label>
+            <select id="kat-hali-kundi">
+              <option value="Anaohitaji Ubatizo">Anaohitaji Ubatizo</option>
+              <option value="Aliyebatizwa">Aliyebatizwa</option>
+              <option value="Ana Ushirika Ndani ya Kanisa">Ana Ushirika Ndani ya Kanisa</option>
+              <option value="Ana Ushirika Nje ya Kanisa">Ana Ushirika Nje ya Kanisa</option>
+              <option value="Aliyehama">Aliyehama</option>
+              <option value="Aliyekufa">Aliyekufa</option>
+              <option value="Amerudi Nyuma">Amerudi Nyuma</option>
+              <option value="Anahitaji Kufutwa Ushirika">Anahitaji Kufutwa Ushirika</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Sababu / Maelezo:</label><textarea id="kat-hali-sababu" rows="2"></textarea></div>
+        <button type="button" class="btn btn-success" onclick="hifadhiHaliUshirika()">HIFADHI REKODI YA USHIRIKA</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-hali-ushirika"><thead><tr><th>Tarehe</th><th>Jina</th><th>Kundi / Hali</th><th>Sababu / Maelezo</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card-box">
+        <h3>3. Ratiba ya Vikao, Muhtasari (Upload) &amp; Kushare kwa Baraza</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Tarehe ya Kikao:</label><input type="date" id="kat-kikao-tarehe"></div>
+          <div class="form-group"><label>Aina ya Kikao:</label>
+            <select id="kat-kikao-aina">
+              <option value="Kikao cha Baraza">Kikao cha Baraza</option>
+              <option value="Kikao cha Kamati">Kikao cha Kamati</option>
+              <option value="Mkutano Mkuu wa Kanisa">Mkutano Mkuu wa Kanisa</option>
+              <option value="Kikao cha Dharura">Kikao cha Dharura</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Kichwa / Agenda:</label><input type="text" id="kat-kikao-kichwa" placeholder="Mfano: Kikao cha Robo Mwaka"></div>
+          <div class="form-group"><label>Pakia Muhtasari (Hiari):</label><input type="file" id="kat-kikao-file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt"></div>
+        </div>
+        <div class="form-group"><label>Muhtasari / Maazimio ya Kikao:</label><textarea id="kat-kikao-muhtasari" rows="2"></textarea></div>
+        <button type="button" class="btn btn-info" onclick="hifadhiKikaoNaMuhtasari()">HIFADHI KIKAO / MUHTASARI</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-vikao-katibu"><thead><tr><th>Tarehe</th><th>Aina ya Kikao</th><th>Agenda &amp; Muhtasari</th><th>Faili</th><th>Share kwa Baraza</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- TAB 7: WAJUMBE WA BARAZA (BOARD) -->
+    <div id="baraza-panel" class="tab-content">
+      <h2>Eneo la Wajumbe wa Baraza (BOARD)</h2>
+      <div class="card-box">
+        <h3>1. Taarifa Zilizoshare-iwa na Katibu wa Kanisa</h3>
+        <div style="overflow-x:auto;"><table id="jedwali-shared-kwa-baraza"><thead><tr><th>Tarehe</th><th>Aina</th><th>Kichwa</th><th>Maelezo / Muhtasari</th><th>Faili</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card-box">
+        <h3>2. Omba Fedha</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Tarehe:</label><input type="date" id="baraza-ombi-tarehe"></div>
+          <div class="form-group"><label>Mwombaji / Idara:</label><input type="text" id="baraza-ombi-mwombaji" placeholder="Jina au Idara"></div>
+          <div class="form-group"><label>Kiasi (TZS):</label><input type="number" id="baraza-ombi-kiasi" placeholder="0"></div>
+          <div class="form-group"><label>Sababu:</label><input type="text" id="baraza-ombi-sababu" placeholder="Sababu ya ombi"></div>
+        </div>
+        <button type="button" class="btn btn-info" onclick="tumaOmbiKwaBaraza()">TUMA OMBI KWA WANABARAZA WOTE</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-maombi-baraza"><thead><tr><th>Tarehe</th><th>Mwombaji</th><th>Sababu</th><th>Kiasi</th><th>Hali &amp; Malipo</th><th>Approve &amp; Malipo (Muhasibu)</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card-box">
+        <h3>3. Mpango Kazi wa Baraza</h3>
+        <div class="grid-4">
+          <div class="form-group"><label>Lengo / Mpango Kazi:</label><input type="text" id="mpango-kichwa" placeholder="Mfano: Kutembelea Kaya"></div>
+          <div class="form-group"><label>Kipimo (Namba Lengwa):</label><input type="number" id="mpango-lengo" placeholder="50"></div>
+          <div class="form-group"><label>Utekelezaji (Namba Halisi):</label><input type="number" id="mpango-tekelezwa" placeholder="0"></div>
+          <div class="form-group"><label>Mhusika / Mjumbe:</label><input type="text" id="mpango-mhusika" placeholder="Jina la mjumbe"></div>
+        </div>
+        <button type="button" class="btn btn-success" onclick="hifadhiMpangoKazi()">HIFADHI MPANGO KAZI</button>
+        <div style="overflow-x:auto;margin-top:12px;"><table id="jedwali-mpango-kazi"><thead><tr><th>Mpango Kazi</th><th>Mhusika</th><th>Lengo</th><th>Utekelezaji</th><th>Asilimia (%)</th><th>Sasisha Namba</th><th>Hatua</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card-box">
+        <h3>4. Muhtasari wa Taarifa za Kanisa</h3>
+        <div id="baraza-view-matangazo"></div>
+        <div style="overflow-x:auto;margin-top:10px;"><table id="baraza-view-vipaumbele"><thead><tr><th>Mwaka</th><th>Eneo</th><th>Kipaumbele</th><th>Hali</th></tr></thead><tbody></tbody></table></div>
+        <div style="overflow-x:auto;margin-top:10px;"><table id="baraza-view-bajeti"><thead><tr><th>Kipindi</th><th>Fungu</th><th>Bajeti</th><th>Matumizi</th><th>Salio</th><th>Utekelezaji (%)</th></tr></thead><tbody></tbody></table></div>
+        <div style="overflow-x:auto;margin-top:10px;"><table id="baraza-view-masomo"><thead><tr><th>Tarehe</th><th>Aina</th><th>Kichwa</th><th>Mhubiri</th><th>Muhtasari</th></tr></thead><tbody></tbody></table></div>
+        <div style="overflow-x:auto;margin-top:10px;"><table id="baraza-view-ppt"><thead><tr><th>Tarehe</th><th>Kichwa</th><th>Faili</th><th>Pakua</th></tr></thead><tbody></tbody></table></div>
+        <div id="baraza-view-picha" class="gallery-grid"></div>
+      </div>
+    </div>
+
+    <!-- TAB
